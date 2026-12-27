@@ -1,0 +1,17 @@
+services:
+  turnos:
+    build: .
+    restart: unless-stopped
+    ports:
+      - "${TURNOS_PORT:-3000}:3000"
+    environment:
+      NODE_ENV: "${NODE_ENV:-development}"
+      DATABASE_URL: "${DATABASE_URL:-}"
+      PAYROLL_CONFIG_ENCRYPTION_KEY: "${PAYROLL_CONFIG_ENCRYPTION_KEY:-}"
+      PAYROLL_API_URL: "${PAYROLL_API_URL:-}"
+      PAYROLL_API_TOKEN: "${PAYROLL_API_TOKEN:-}"
+    volumes:
+      - turnos_data:/app/data
+
+volumes:
+  turnos_data:
