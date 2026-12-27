@@ -1,0 +1,17 @@
+{
+  "name": "csc-miturno",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Programación compartida de turnos para Turnos 42",
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "scripts": {
+    "start": "node src/server.js",
+    "test": "node --test tests/server.test.js tests/netlify-api.test.js tests/postgres-database.test.js",
+    "db:import-sqlite": "node scripts/import-sqlite-to-supabase.js"
+  },
+  "dependencies": {
+    "pg": "^8.16.3"
+  }
+}

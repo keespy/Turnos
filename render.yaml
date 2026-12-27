@@ -1,0 +1,23 @@
+services:
+  - type: web
+    name: csc-miturno-api
+    runtime: node
+    plan: starter
+    buildCommand: npm ci
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: 22.13.0
+      - key: NODE_ENV
+        value: production
+      - key: REQUIRE_POSTGRES
+        value: "true"
+      - key: REQUIRE_DATABASE_IMPORT
+        value: "true"
+      - key: TRUST_PROXY
+        value: "true"
+      - key: DATABASE_URL
+        sync: false
+      - key: PAYROLL_CONFIG_ENCRYPTION_KEY
+        sync: false

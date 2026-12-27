@@ -1,0 +1,1296 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#079947">
+<title>CSC - MiTurno</title>
+<style>
+:root{--bg:#f5f7fb;--card:#fff;--tx:#202b3c;--mu:#738093;--bd:#e6eaf0;--ac:#f27636;--acb:#fff0e7;--wk:#e9f5ed;--wkt:#2c704c;--rs:#fff3df;--sk:#fff0e8;--skt:#b75232;--hl:#fff5df;--hlt:#8a6218;--pastel-blue:#eef4fb;--pastel-blue-text:#526c8d;--sidebar-width:220px;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+header{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:12px 16px;background:var(--card);border-bottom:1px solid var(--bd)}
+h1{font-size:17px;margin:0;flex:1;min-width:140px}
+main{max-width:1100px;margin:0 auto;padding:16px}
+select,input,button{font:inherit;color:var(--tx);background:var(--card);border:1px solid var(--bd);border-radius:8px;padding:7px 10px}
+button{cursor:pointer}button.p{background:var(--ac);color:#fff;border-color:var(--ac)}button.s{padding:4px 8px;font-size:13px}
+.tabs{display:flex;gap:6px;margin-bottom:14px;flex-wrap:wrap}.tabs button.on{background:var(--acb);border-color:var(--ac);color:var(--ac);font-weight:600}
+.bar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:12px}.bar b{min-width:150px;text-align:center}
+.sc{overflow-x:auto;border:1px solid var(--bd);border-radius:10px;background:var(--card)}
+table{border-collapse:collapse;width:100%;min-width:760px}th,td{padding:6px;border-bottom:1px solid var(--bd);text-align:center;font-size:13px}
+th{color:var(--mu);font-weight:500}td.n{text-align:left;white-space:nowrap}td.n small{display:block;color:var(--mu)}
+.c{border-radius:8px;padding:5px 4px;min-width:96px}.c.a{cursor:pointer}.c.a:hover{outline:2px solid var(--ac)}
+.w{background:var(--wk);color:var(--wkt)}.r{background:var(--rs);color:var(--mu)}.k{background:var(--sk);color:var(--skt)}.h{box-shadow:inset 0 0 0 2px var(--hlt)}
+.c small{display:block;opacity:.85}.o{font-size:10px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:14px;margin-bottom:12px}
+.g{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.day{border-radius:10px;padding:10px}.day b{display:block}.day.today{outline:2px solid var(--ac)}
+dialog{border:1px solid var(--bd);border-radius:12px;background:var(--card);color:var(--tx);max-width:380px;width:92%}
+dialog label{display:block;margin:8px 0 3px;color:var(--mu);font-size:13px}dialog select,dialog input{width:100%}
+pre{background:var(--rs);padding:10px;border-radius:8px;overflow:auto;max-height:260px;font-size:12px}
+.mu{color:var(--mu);font-size:13px}.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.admin-main{max-width:none;margin:0;padding:0}.admin-layout{display:flex;width:100%;height:100vh;height:100dvh;overflow:hidden}.sidebar{position:fixed;inset:0 auto 0 0;width:var(--sidebar-width);height:100vh;height:100dvh;display:flex;flex-direction:column;gap:12px;padding:18px 14px;background:#fff;border-right:1px solid var(--bd);z-index:5;overflow-y:auto}.brand{font-size:21px;font-weight:800;letter-spacing:.03em;padding:8px 10px 16px;border-bottom:1px solid var(--bd)}.brand small{display:block;color:var(--mu);font-size:13px;font-weight:550;letter-spacing:0}.side-nav{display:grid;gap:5px}.side-nav button{width:100%;text-align:left;background:transparent;border-color:transparent;padding:10px 12px}.side-nav button:hover,.side-nav button.on{background:var(--acb);border-color:#f1d7da;color:var(--ac);font-weight:650}.submenu{display:grid;gap:4px;padding-left:12px}.sidebar-footer{margin-top:auto;border-top:1px solid var(--bd);padding:12px 6px 6px}.sidebar-footer .config{width:100%;margin:0 0 9px;text-align:left;background:var(--acb);border-color:#f1d7da;color:var(--ac);font-weight:650}.sidebar-footer .submenu{padding:0 0 10px;border-bottom:1px solid var(--bd);margin-bottom:10px}.sidebar-footer .submenu button{width:100%;text-align:left}.sidebar-user{font-weight:700;overflow-wrap:anywhere}.sidebar-role{font-size:12px;color:var(--mu);margin:2px 0 0}.sidebar-footer button:not(.config){width:100%;margin-top:6px;text-align:left}.sidebar-footer .logout{background:var(--sk);border-color:#f1d7da;color:var(--skt)}.workspace{height:100%;min-height:0;min-width:0;width:calc(100% - var(--sidebar-width));flex:0 0 calc(100% - var(--sidebar-width));margin-left:var(--sidebar-width);background:#fff;display:flex;flex-direction:column;overflow:hidden}.workspace-header{position:relative;top:auto;z-index:3;display:flex;flex:0 0 auto;align-items:center;min-height:68px;padding:14px 28px;background:#fff;border-bottom:1px solid var(--bd)}.workspace-header h2{margin:0;font-size:19px}.content{min-width:0;min-height:0;width:100%;max-width:none;margin:0;padding:24px 28px;flex:1;overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain}.content.programming-view{display:flex;flex-direction:column;overflow:hidden}.content>.tabs{display:none}.schedule-scroll{min-height:0;flex:1;overflow:auto;overscroll-behavior:contain;scrollbar-gutter:stable}.schedule-scroll table{min-width:760px}.schedule-scroll thead th{position:sticky;top:0;z-index:2;background:var(--card)}.schedule-scroll thead th:first-child,.schedule-scroll tbody td:first-child{position:sticky;left:0;z-index:3;background:var(--card)}.nov-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.nov-form label{display:grid;gap:4px;color:var(--mu);font-size:13px}.nov-form label.detail{grid-column:1/-1}.nov-form textarea{font:inherit;color:var(--tx);background:var(--card);border:1px solid var(--bd);border-radius:8px;padding:8px;min-height:84px;resize:vertical}.nov-form button{justify-self:start}.nov-actions{white-space:nowrap}.section-title{margin:4px 0 12px}.settings-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}.settings-item{background:var(--pastel-blue);color:var(--pastel-blue-text);border-radius:10px;padding:12px}.settings-item small{display:block;color:var(--mu);margin-top:4px}
+body.admin-layout{height:100vh;height:100dvh;overflow:hidden}body.admin-layout>header{display:none}body.admin-layout>main{width:100vw;height:100vh;height:100dvh;max-width:none;margin:0;padding:0;overflow:hidden}
+@media(max-width:760px){:root{--sidebar-width:200px}.sidebar{padding:14px 10px}.workspace-header{min-height:58px;padding:12px 16px}.content{padding:18px 14px}.side-nav button{padding:9px 8px;font-size:13px}.submenu{padding-left:6px}.nov-form{grid-template-columns:1fr}.nov-form label.detail{grid-column:auto}}
+@media(max-width:560px){:root{--sidebar-width:160px}.sidebar{padding:12px 8px}.workspace-header{padding:10px 12px}.workspace-header h2{font-size:16px}.content{padding:14px 10px}.brand{padding-left:6px;font-size:19px}.side-nav button{font-size:12px;padding:8px 6px}.submenu{padding-left:2px}.sidebar-footer{padding-left:2px;padding-right:2px}.sidebar-footer button{font-size:12px;padding:7px 5px}table{min-width:650px}}
+.side-nav-label{padding:12px 12px 5px;color:#8591a0;font-size:10px;font-weight:750;letter-spacing:.13em}.side-nav{gap:3px}.side-nav button{display:flex;align-items:center;gap:12px;min-height:43px;padding:9px 11px;color:#29394d;font-size:13px;font-weight:550;border-radius:8px}.side-nav button:hover,.side-nav button.on{background:#fae9eb;border-color:#f1d7da;color:#963d48;font-weight:650}.nav-icon{width:19px;height:19px;flex:0 0 19px;display:grid;place-items:center;color:#50657b}.side-nav button.on .nav-icon{color:#963d48}.nav-icon svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}.nav-arrow{margin-left:auto;color:#8a96a5;font-size:17px;font-weight:400}.brand{font-family:Georgia,"Times New Roman",serif;font-size:23px;letter-spacing:.015em}.brand small{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}.sidebar-footer .config{display:flex;align-items:center;gap:11px;min-height:43px;padding:9px 11px;background:transparent;border:1px solid transparent;border-radius:8px;color:#29394d;font-size:13px;font-weight:550}.sidebar-footer .config:hover,.sidebar-footer .config.on{background:#fae9eb;border-color:#f1d7da;color:#963d48}.config-icon{width:19px;height:19px;display:grid;place-items:center}.config-icon svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}.sidebar-footer .submenu{gap:3px;padding:4px 0 10px 30px;border:0;margin:0}.sidebar-footer .submenu button{display:flex;align-items:center;gap:9px;min-height:38px;padding:8px 10px;border:1px solid transparent;border-radius:8px;background:transparent;color:#29394d;font-size:13px}.sidebar-footer .submenu button:hover,.sidebar-footer .submenu button.on{background:#fae9eb;border-color:#f1d7da;color:#963d48}.sidebar-footer .submenu .logout{background:transparent;color:#963d48}.sidebar-user{font-size:13px;letter-spacing:.07em}.sidebar-role{font-size:11px}.sidebar-footer .account-summary{border-top:1px solid var(--bd);margin-top:8px;padding:12px 10px 4px}.sidebar-footer button{transition:background-color .15s ease,border-color .15s ease,color .15s ease}.workspace-header{border-bottom-color:#e8ebef}.card{border-color:#e8ebef;border-radius:10px;box-shadow:0 2px 8px rgba(35,51,70,.025)}.sc{border-color:#e8ebef;border-radius:9px}button,input,select,.nov-form textarea{border-radius:7px}button:focus-visible,input:focus-visible,select:focus-visible,.nov-form textarea:focus-visible{outline:2px solid #d5a5ac;outline-offset:2px}
+.point-grid,.summary-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
+.point-card{width:100%;min-height:110px;text-align:left;background:#fff;border:1px solid #e8ebef;padding:16px;box-shadow:0 2px 8px rgba(35,51,70,.04)}
+.point-card:hover{border-color:#d5a5ac;background:#fffafb}
+.point-card strong,.point-card small{display:block}.point-card strong{font-size:16px}.point-card small{margin-top:5px;color:var(--mu)}
+.summary-card{background:#fff;border:1px solid #e8ebef;border-radius:10px;padding:14px}.summary-card small{display:block;color:var(--mu)}.summary-card strong{display:block;font-size:23px;margin-top:3px}
+.staff-point{margin:10px 0;border:1px solid #e8ebef;border-radius:10px;background:#fff;overflow:hidden}.staff-point summary{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:13px 15px;background:#f7f9fc;cursor:pointer;font-weight:700;list-style:none}.staff-point summary::-webkit-details-marker{display:none}.staff-point summary::before{content:"⌄";color:#8391a1;margin-right:3px}.staff-point:not([open]) summary::before{content:"›"}.staff-point-count{color:var(--mu);font-size:12px;font-weight:500}.staff-list{padding:0 14px}.staff-row{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:16px;align-items:center;min-height:68px;padding:10px 4px;border-top:1px solid #edf0f3}.staff-identity{display:flex;align-items:center;gap:10px;min-width:0}.staff-avatar{width:34px;height:34px;flex:0 0 34px;display:grid;place-items:center;border-radius:50%;background:#e8efff;color:#45608a;font-size:12px;font-weight:700}.staff-identity strong,.staff-identity small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.staff-identity strong{font-size:13px}.staff-identity small{margin-top:3px;color:var(--mu);font-size:11px}.staff-status{border-radius:999px;padding:4px 9px;font-size:11px;font-weight:650;white-space:nowrap}.staff-status.active{background:#e8f7ed;color:#277544}.staff-status.inactive{background:#edf0f4;color:#687483}.staff-actions{display:flex;justify-content:flex-end;gap:6px}.staff-actions button{padding:5px 8px;font-size:12px}
+.schedule-days{min-height:0;flex:1;overflow:auto;overscroll-behavior:contain;scrollbar-gutter:stable}.schedule-days table{min-width:800px}.schedule-days td:first-child{text-align:left;white-space:nowrap}.schedule-days tbody tr.today-row{background:#fffafb}.shift-person{display:block;width:100%;margin:2px 0;padding:5px 7px;text-align:left;background:var(--wk);border-color:#d8e9dc;color:var(--wkt);font-size:12px}.shift-person:hover{outline:1px solid var(--ac)}.rest-cell{min-width:110px;color:var(--mu);font-size:12px}.rest-cell .shift-person{background:var(--rs);border-color:#e6dff0;color:var(--mu)}
+.area-switch{display:flex;gap:8px;margin:12px 0}.area-switch button.on{background:var(--acb);border-color:#f1d7da;color:var(--ac);font-weight:650}
+.novelty-columns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;gap:16px}.novelty-column{min-width:0}.novelty-column>h3{margin:0 0 10px}.novelty-history{min-width:0;padding:14px}.novelty-history h3{margin:0 0 10px}.novelty-history .sc{max-width:100%}
+.personal-header{display:flex;justify-content:space-between;align-items:flex-start;gap:16px}.personal-tabs{margin:4px 0 14px}.personal-empty{padding:18px;border:1px dashed var(--bd);border-radius:10px;color:var(--mu)}
+dialog.employee-dialog{max-width:560px}form.employee-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}form.employee-form label{display:grid;gap:4px;color:var(--mu);font-size:13px}form.employee-form label.full{grid-column:1/-1}form.employee-form input,form.employee-form select{width:100%}form.employee-form .employee-active{display:flex;align-items:center;gap:8px}form.employee-form .employee-active input{width:auto}form.employee-form .row{grid-column:1/-1}
+form[data-payroll-config-form]{display:grid;gap:10px}form[data-payroll-config-form] label{display:grid;gap:4px;color:var(--mu);font-size:13px}form[data-payroll-config-form] .employee-active{display:flex;align-items:center;gap:8px}form[data-payroll-config-form] .employee-active input{width:auto}
+@media(max-width:620px){.point-grid,.summary-grid{grid-template-columns:1fr 1fr}form.employee-form{grid-template-columns:1fr}form.employee-form label.full,form.employee-form .row{grid-column:auto}.staff-row{grid-template-columns:minmax(0,1fr) auto;gap:8px}.staff-status{justify-self:end}.staff-actions{grid-column:1/-1;justify-content:flex-end}}
+@media(max-width:900px){.novelty-columns{grid-template-columns:1fr}}
+@media(max-width:560px){.personal-header{align-items:flex-start;flex-direction:column}.personal-header>.p{align-self:flex-end}}
+.schedule-sheet{border:2px solid #111;border-radius:0;background:#fff;overflow:auto;flex:1;min-height:0;scrollbar-gutter:stable;scrollbar-width:thin;overscroll-behavior:contain}
+#scheduleImageArea{display:flex;flex:1;flex-direction:column;min-height:0}
+.schedule-sheet table{min-width:920px;border-collapse:collapse;table-layout:fixed;color:#111;background:#fff}
+.schedule-sheet th,.schedule-sheet td{padding:4px 5px;text-align:center;vertical-align:middle;border-right:1px solid #111;border-bottom:1px dotted #555;font:12px/1.2 Arial,sans-serif}
+.schedule-sheet .sheet-title,.schedule-sheet .sheet-person-heading{background:#d9d9d9;color:#111;font-weight:700}
+.schedule-sheet .sheet-title{font-size:14px}.schedule-sheet .sheet-person-heading{min-width:135px}
+.schedule-sheet .sheet-label{width:125px;text-align:right;font-weight:700;background:#f4f4f4}
+.schedule-sheet .sheet-meta{height:25px;font-size:11px}
+.schedule-sheet .sheet-area{background:#d9d9d9;font-weight:700;border-top:2px solid #111;border-bottom:2px solid #111}
+.schedule-sheet .sheet-date{width:205px;text-align:left;background:#f7f7f7}
+.schedule-sheet .sheet-day{height:43px}.schedule-sheet .sheet-day.weekend{background:#f7f7f7}
+.schedule-sheet .sheet-person{min-width:135px;padding:3px}
+.schedule-sheet .sheet-entry{display:block;width:100%;margin:0;padding:4px 2px;border:0;border-radius:0;background:transparent;color:#111;font:12px/1.15 Arial,sans-serif;white-space:normal}
+.schedule-sheet .sheet-entry small{display:block;color:inherit;font:11px Arial,sans-serif;margin-top:2px}
+.schedule-sheet .sheet-entry.rest{background:#ffff00;color:#f00}
+.schedule-note{display:grid;grid-template-columns:160px 1fr;margin-top:8px;border:1px dotted #555;background:#fff;color:#111;font:12px/1.25 Arial,sans-serif}
+.schedule-note strong,.schedule-note span{padding:8px}.schedule-note strong{text-align:right;border-right:1px dotted #555}
+.schedule-toolbar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.inline-editor{display:grid;gap:4px;padding:4px;background:#fff8dc;text-align:left;font:11px/1.2 Arial,sans-serif}
+.inline-editor label{display:grid;gap:2px}.inline-editor select,.inline-editor input{width:100%;min-width:0;padding:3px 4px;border:1px solid #aaa;border-radius:2px;font:11px Arial,sans-serif}
+.inline-editor .inline-times{display:grid;grid-template-columns:1fr 1fr;gap:3px}.inline-editor .inline-actions{display:flex;gap:3px}
+.inline-editor .inline-actions button{flex:1;min-width:0;padding:3px 4px;border-radius:2px;font:10px Arial,sans-serif}.inline-editor .inline-actions .p{background:#a74452;color:#fff}
+.inline-editor label.inline-show-time{display:flex;align-items:center;gap:6px}.inline-editor .inline-show-time input{width:auto;margin:0}
+@media(max-width:620px){.schedule-note{grid-template-columns:100px 1fr}}
+.sidebar-config-area{border-top:1px solid var(--bd);padding:10px 0 0}.sidebar-config-area>.config{display:flex;align-items:center;gap:11px;width:100%;min-height:43px;padding:9px 11px;text-align:left;background:transparent;border:1px solid transparent;border-radius:8px;color:#29394d;font-size:13px;font-weight:550}.sidebar-config-area>.config:hover,.sidebar-config-area>.config.on{background:#fae9eb;border-color:#f1d7da;color:#963d48}.sidebar-config-area .submenu{gap:3px;padding:4px 0 8px 30px}.sidebar-config-area .submenu button{display:flex;align-items:center;gap:9px;min-height:36px;padding:7px 10px;text-align:left;border:1px solid transparent;border-radius:8px;background:transparent;color:#29394d;font-size:13px}.sidebar-config-area .submenu button:hover,.sidebar-config-area .submenu button.on{background:#fae9eb;border-color:#f1d7da;color:#963d48}.sidebar-config-area .submenu .logout{color:#963d48}
+.sidebar-account{margin-top:auto;border-top:1px solid var(--bd);padding:12px 10px 4px}.sidebar-account .sidebar-user{font-size:13px;letter-spacing:.07em}
+.novelty-submenu{padding-left:30px}
+.content.programming-view{display:block;overflow-x:hidden;overflow-y:auto;padding-top:14px;padding-bottom:18px}
+.schedule-sheet{overflow:visible;flex:none;min-height:0;scrollbar-gutter:auto}
+#scheduleImageArea{display:block;flex:none;min-height:0}
+.schedule-sheet table{width:100%;min-width:0}
+.schedule-sheet th,.schedule-sheet td{padding:3px 4px;font-size:11px}
+.schedule-sheet .sheet-person-heading{min-width:0}
+.schedule-sheet .sheet-label{width:100px}
+.schedule-sheet .sheet-date{width:160px}
+.schedule-sheet .sheet-day{height:36px}
+.schedule-sheet .sheet-person{min-width:0;padding:2px}
+.schedule-sheet .sheet-entry{padding:3px 1px;font-size:11px;overflow-wrap:anywhere}
+.schedule-sheet .sheet-entry.rest{background:#ffff00;color:#f00}
+.schedule-sheet .sheet-entry.comodin{background:#dcebf5;color:#46698e;font-weight:700}
+.schedule-sheet .sheet-column-select{display:block;width:100%;margin-top:3px;padding:2px;font:10px Arial,sans-serif}
+.schedule-note{margin-top:5px}
+.week-label{margin:0 0 8px;font-size:12px}
+.parameter-toolbar{display:flex;gap:12px;align-items:end;flex-wrap:wrap;margin-bottom:12px}
+.parameter-toolbar label,.parameter-fields label{display:grid;gap:3px;color:var(--mu);font-size:12px}
+.parameter-toolbar select{min-width:170px}
+.parameters-table{min-width:1300px}
+.parameters-table th,.parameters-table td{padding:8px;text-align:center}
+.parameter-fields{display:grid;grid-template-columns:minmax(122px,1fr) minmax(122px,1fr) minmax(85px,.7fr);gap:5px}
+.parameter-fields input{width:100%;min-width:0;padding:5px}
+.parameter-save{margin-top:12px}
+.parameters-table .parameter-shift-label{min-width:150px;text-align:left}
+.parameter-shift-label input{width:100%;min-width:125px;padding:7px;border:1px solid var(--bd);border-radius:7px;background:#fff;color:#344054;font-weight:650}
+.shift-order-controls{white-space:nowrap}
+.shift-order-controls button{width:30px;height:30px;margin:0 2px;padding:0;border:1px solid var(--bd);background:#fff;color:#526174}
+.shift-order-controls button:disabled{opacity:.35;cursor:not-allowed}
+.parameter-add{margin:12px 8px 0 0;border-color:#f0dfd5;background:#fff8f3;color:#a94e2c;font-weight:650}
+.parameter-save{margin-top:12px}
+@media(max-width:760px){.schedule-sheet .sheet-date{width:125px}.schedule-sheet .sheet-label{width:76px}.schedule-sheet th,.schedule-sheet td{padding:2px;font-size:10px}.schedule-sheet .sheet-column-select{font-size:9px;padding:1px}.parameter-fields{grid-template-columns:1fr}.parameters-table{min-width:650px}}
+body{background:var(--bg);color:var(--tx);font-family:Inter,"Segoe UI",system-ui,sans-serif}
+header{background:#fff;border-bottom-color:var(--bd)}
+body:not(.admin-layout)>header{min-height:64px;padding:12px 26px;box-shadow:0 2px 12px rgba(32,43,60,.035)}
+body:not(.admin-layout)>header h1{font-size:19px;font-weight:750;letter-spacing:-.03em}
+body:not(.admin-layout)>main#app{min-height:calc(100vh - 64px)}
+body:not(.admin-layout)>main#app>.login-card{width:min(420px,100%);max-width:420px!important;padding:30px;margin:40px auto!important;border:1px solid var(--bd);border-radius:18px;box-shadow:0 16px 42px rgba(32,43,60,.09)}
+.login-card h2{margin-bottom:20px;color:var(--tx);font-size:24px;letter-spacing:-.04em}
+.login-card label{display:block;margin:12px 0 5px}
+.login-card input{height:44px}
+button,select,input,.nov-form textarea{border-color:var(--bd);border-radius:9px;transition:background-color .16s ease,border-color .16s ease,color .16s ease,box-shadow .16s ease,transform .16s ease}
+button{font-weight:550}
+button:hover{border-color:#f5c2a8;background:#fff8f4}
+button.p{background:var(--ac);border-color:var(--ac);color:#fff;font-weight:650;box-shadow:0 3px 8px rgba(242,118,54,.18)}
+button.p:hover{background:#e5682b;border-color:#e5682b;box-shadow:0 5px 12px rgba(242,118,54,.24);transform:translateY(-1px)}
+button:focus-visible,input:focus-visible,select:focus-visible,.nov-form textarea:focus-visible{outline:3px solid rgba(242,118,54,.22);outline-offset:1px}
+.admin-layout{background:var(--bg)}
+.sidebar{padding:21px 13px 15px;background:#fff;border-right:1px solid var(--bd);box-shadow:3px 0 16px rgba(32,43,60,.025)}
+.brand{position:relative;padding:7px 10px 17px 15px;border-bottom-color:#edf0f4;color:#263347;font-family:Georgia,"Times New Roman",serif;font-size:23px;letter-spacing:0}
+.brand::before{position:absolute;top:10px;left:2px;width:4px;height:26px;border-radius:4px;background:var(--ac);content:""}
+.brand small{margin-top:3px;color:#8a96a5;font-family:Inter,"Segoe UI",system-ui,sans-serif;font-size:12px;letter-spacing:.02em}
+.side-nav{gap:4px}
+.side-nav-label{padding:15px 11px 6px;color:#94a0af;font-size:10px;letter-spacing:.14em}
+.side-nav button,.sidebar-config-area>.config{min-height:42px;border-radius:9px;color:#475467;font-size:13px;font-weight:550}
+.side-nav button:hover,.side-nav button.on,.sidebar-config-area>.config:hover,.sidebar-config-area>.config.on{border-color:transparent;background:var(--acb);color:#d7632d;box-shadow:inset 3px 0 0 var(--ac)}
+.side-nav button.on .nav-icon{color:var(--ac)}
+.nav-icon{color:#7d8999}
+.side-nav .novelty-submenu button{min-height:32px;padding:6px 10px;border-color:transparent;border-radius:8px;background:transparent;box-shadow:none;color:#8490a0;font-size:12px;font-weight:500}
+.side-nav .novelty-submenu button:hover{border-color:transparent;background:#f7f8fa;box-shadow:none;color:#475467}
+.side-nav .novelty-submenu button.on{border-color:transparent;background:rgba(242,118,54,.08);box-shadow:none;color:#c96231;font-weight:650}
+.sidebar-config-area{border-top-color:#edf0f4}
+.sidebar-config-area .submenu button,.sidebar-config-area .submenu button:hover,.sidebar-config-area .submenu button.on{border-radius:8px}
+.sidebar-config-area .submenu button:hover,.sidebar-config-area .submenu button.on{background:#fff5ef;color:#d7632d}
+.sidebar-config-area .submenu .logout{color:#b75232}
+.sidebar-account{display:grid;grid-template-columns:36px minmax(0,1fr);align-items:center;column-gap:9px;margin-top:auto;padding:13px 7px 4px;border-top-color:#edf0f4}
+.sidebar-account::before{grid-row:span 2;display:grid;width:36px;height:36px;place-items:center;border:1px solid #ffe0cf;border-radius:50%;background:radial-gradient(circle,#bd5b30 0 3px,transparent 4px),#fff1e8;content:""}
+.sidebar-account .sidebar-user{color:#344054;font-size:12px;letter-spacing:.08em}
+.sidebar-account .sidebar-role{font-size:11px}
+.workspace{background:var(--bg)}
+.workspace-header{min-height:72px;padding:14px 30px;background:#fff;border-bottom:1px solid var(--bd)}
+.workspace-header h2{display:flex;align-items:center;gap:11px;color:#253247;font-size:20px;font-weight:700;letter-spacing:-.035em}
+.workspace-header h2::before{width:4px;height:25px;border-radius:4px;background:var(--ac);content:""}
+.content{padding:25px 30px;background:var(--bg)}
+.content.programming-view{padding:18px 24px;background:var(--bg)}
+.section-title{color:#27364a;font-size:19px;font-weight:700;letter-spacing:-.025em}
+.mu{color:var(--mu)}
+.card,.summary-card,.novelty-history{border:1px solid var(--bd);border-radius:14px;background:#fff;box-shadow:0 5px 18px rgba(32,43,60,.035)}
+.point-grid,.summary-grid{gap:14px}
+.point-card{position:relative;min-height:116px;overflow:hidden;border:1px solid var(--bd);border-radius:13px;padding:18px;background:#fff;box-shadow:0 5px 16px rgba(32,43,60,.035)}
+.point-card::before{position:absolute;inset:0 auto 0 0;width:3px;background:#f8c3a5;content:""}
+.point-card:hover{transform:translateY(-2px);border-color:#f2b18e;background:#fffaf7;box-shadow:0 9px 22px rgba(32,43,60,.07)}
+.point-card strong{color:#303d50;font-size:15px}
+.point-card small{margin-top:8px;color:#8190a1;font-size:12px}
+.summary-card{padding:17px}
+.summary-card strong{color:#27364a;font-size:25px;letter-spacing:-.04em}
+.area-switch{width:max-content;max-width:100%;gap:3px;padding:4px;border:1px solid var(--bd);border-radius:11px;background:#edf0f5}
+.area-switch button{border:1px solid transparent;border-radius:8px;background:transparent;color:#667085}
+.area-switch button.on{border-color:#fff;background:#fff;color:#d7632d;box-shadow:0 2px 5px rgba(32,43,60,.07)}
+.staff-point{border-color:var(--bd);border-radius:12px;background:#fff;box-shadow:0 4px 14px rgba(32,43,60,.03)}
+.staff-point summary{background:#f9fafc;color:#344054}
+.staff-avatar{background:#fff0e7;color:#bd5b30}
+.staff-status.active{background:#e8f5ed;color:#2c704c}
+.staff-status.inactive{background:#eef1f5;color:#687483}
+.nov-form{padding:18px}
+.nov-form label,.parameter-toolbar label,.parameter-fields label{color:#697789}
+.nov-form textarea{border-color:var(--bd)}
+.novelty-history{padding:18px}
+.novelty-history h3{color:#344054;font-size:15px}
+.sc{overflow:auto;border:1px solid var(--bd);border-radius:11px;background:#fff}
+.sc table{min-width:760px}
+table{color:#344054}
+th,td{border-bottom-color:#edf0f4}
+th{background:#f9fafc;color:#687789;font-weight:650}
+tbody tr:hover{background:#fffaf7}
+.parameters-table th,.parameters-table td{padding:10px}
+.parameter-fields input{border-radius:7px}
+.schedule-toolbar{gap:12px;margin-bottom:12px}
+.schedule-toolbar>.row{gap:8px}
+.bar{gap:9px;margin:12px 0 14px}
+.bar button{min-width:38px}
+.bar b{min-width:0;padding:7px 15px;border:1px solid var(--bd);border-radius:9px;background:#fff;color:#475467;font-size:13px;font-weight:650}
+.week-navigation{display:grid;grid-template-columns:42px minmax(0,1fr) auto;align-items:center;gap:12px;margin:10px 0 14px;padding:13px 15px;border:1px solid var(--bd);border-radius:13px;background:linear-gradient(110deg,#fff 55%,#fff8f3);box-shadow:0 3px 12px rgba(32,43,60,.035)}
+.week-arrow,.icon-button{display:grid;place-items:center;width:40px;height:40px;padding:0;border:1px solid #e8ebef;border-radius:10px;background:#fff;color:#475467}
+.week-arrow:hover,.icon-button:hover{border-color:#e9c2b0;background:#fff8f3;color:#bb582d}
+.week-arrow svg,.icon-button svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.week-title{display:grid;gap:1px;min-width:0}
+.week-title .week-kicker{color:#8b96a5;font-size:10px;font-weight:750;letter-spacing:.13em;text-transform:uppercase}
+.week-title strong{color:#29394d;font-size:22px;line-height:1.15;letter-spacing:-.03em}
+.week-title .week-range{color:#687789;font-size:12px}
+.week-controls{display:flex;align-items:center;gap:8px}
+.week-controls .today-button{min-height:38px;padding:7px 13px;border-color:#f0dfd5;background:#fff;color:#a94e2c;font-size:12px;font-weight:650}
+.schedule-actions{display:flex;align-items:center;gap:7px}
+.schedule-actions .icon-button{width:38px;height:38px}
+.schedule-actions .icon-button.regenerate{border-color:#f0dfd5;background:#fff8f3;color:#a94e2c}
+.preview-toggle{display:inline-flex;align-items:center;gap:7px;min-height:36px;padding:6px 11px;border-color:#e8ebef;background:#fff;color:#536174;font-size:12px;font-weight:600}
+.preview-toggle[aria-expanded="true"]{border-color:#f0dfd5;background:#fff8f3;color:#a94e2c}
+.preview-toggle svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.previous-week-preview{margin:0 0 12px;padding:13px;border:1px solid #e8ebef;border-radius:12px;background:#fbfcfe}
+.previous-week-preview header{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:0 0 10px;padding:0;border:0;background:transparent}
+.previous-week-preview h3{margin:0;color:#344054;font-size:14px}
+.previous-week-preview .preview-caption{color:#7a8796;font-size:11px}
+.preview-table-wrap{overflow-x:auto;border:1px solid #e8ebef;border-radius:9px;background:#fff}
+.preview-table{min-width:700px;border-collapse:collapse;table-layout:auto}
+.preview-table th,.preview-table td{padding:7px 6px;border-right:1px solid #edf0f4;border-bottom:1px solid #edf0f4;text-align:center;font-size:11px}
+.preview-table th{background:#f8f9fb;color:#657386;font-weight:650}
+.preview-table td:first-child,.preview-table th:first-child{text-align:left;white-space:nowrap}
+.preview-table .preview-person{display:block;color:#344054;font-weight:600}
+.preview-table small{display:block;margin-top:2px;color:#7a8796;font-size:10px}
+.preview-table .preview-comodin{color:#a96018;font-weight:600}
+.preview-table .preview-empty{color:#9aa3af;font-style:italic}
+.schedule-sheet{overflow:visible;border:1px solid var(--bd);border-radius:14px;background:#fff;box-shadow:0 5px 18px rgba(32,43,60,.035)}
+.schedule-sheet table{overflow:hidden;border-collapse:separate;border-spacing:0;border-radius:13px}
+.schedule-sheet th,.schedule-sheet td{border-right:1px solid #edf0f4;border-bottom:1px solid #edf0f4;color:#344054;font-family:Inter,"Segoe UI",system-ui,sans-serif}
+.schedule-sheet .sheet-title,.schedule-sheet .sheet-person-heading{background:#f8f9fb;color:#344054}
+.schedule-sheet .sheet-title{font-size:14px;font-weight:750}
+.schedule-sheet .sheet-person-heading{font-size:11px}
+.schedule-sheet .comodin-heading{background:#fff5ef;color:#c96231}
+.schedule-sheet .sheet-comodin{background:#fffaf6}
+.schedule-sheet .sheet-comodin-select{width:100%;min-width:0;padding:5px 4px;border:1px solid #f0dfd5;border-radius:7px;background:#fff;color:#8a512f;font-size:11px}
+.schedule-sheet .sheet-label{background:#f9fafc;color:#718093}
+.schedule-sheet .sheet-meta{height:27px;background:#fff;color:#687789}
+.schedule-sheet .sheet-area{background:#fff5ef;color:#c96231;border-top:1px solid #f4e3d9;border-bottom:1px solid #f4e3d9}
+.schedule-sheet .sheet-date{background:#fbfcfe;color:#536174}
+.schedule-sheet .sheet-day{height:40px}
+.schedule-sheet .sheet-day.weekend{background:#fafbfc}
+.schedule-sheet .sheet-entry{border-radius:7px;color:#344054;font-weight:550}
+.schedule-sheet .sheet-entry:hover{background:#f0f6f2}
+.schedule-sheet .sheet-entry.rest{border-radius:7px;background:#fff3df;color:#a96018;font-weight:650}
+.schedule-sheet .sheet-entry.comodin{border-radius:7px;background:#edf4ff;color:#526c8d;font-weight:650}
+.schedule-sheet .sheet-column-select{border-color:#e4e9ef;border-radius:6px;background:#fff;color:#526174}
+.schedule-note{overflow:hidden;border:1px solid #f0dfd5;border-radius:10px;background:#fff;color:#536174}
+.schedule-note strong{background:#fff7f2;color:#c96231}
+.inline-editor{gap:6px;border:1px solid #f2dfd3;border-radius:9px;background:#fffaf6;color:#475467}
+.inline-editor select,.inline-editor input{border-color:#e5e9ef;border-radius:6px;background:#fff}
+.inline-editor .inline-actions button{border-radius:6px}
+.inline-editor .inline-actions .p{background:var(--ac);border-color:var(--ac)}
+.inline-editor label.inline-show-time{color:#475467}
+dialog{border-color:var(--bd);border-radius:16px;box-shadow:0 16px 42px rgba(32,43,60,.16)}
+dialog::backdrop{background:rgba(30,41,59,.34);backdrop-filter:blur(2px)}
+@media(max-width:760px){
+  :root{--sidebar-width:200px}
+  .workspace-header{padding:12px 18px}
+  .content{padding:18px}
+  .content.programming-view{padding:14px}
+}
+@media(max-width:560px){
+  :root{--sidebar-width:156px}
+  .sidebar{gap:9px;padding:13px 7px 10px}
+  .workspace-header{min-height:58px;padding:10px 12px}
+  .workspace-header h2{font-size:16px}
+  .content{padding:14px 10px}
+  .content.programming-view{padding:10px 8px}
+  .point-grid,.summary-grid{grid-template-columns:1fr}
+  .schedule-toolbar>.row{width:100%}
+  .schedule-toolbar>.row button{flex:1}
+  body:not(.admin-layout)>header{padding-right:14px;padding-left:14px}
+  .week-navigation{grid-template-columns:36px minmax(0,1fr) auto;gap:7px;padding:10px}
+  .week-arrow{width:36px;height:36px}
+  .week-title strong{font-size:18px}
+  .week-title .week-range{font-size:10px}
+  .week-controls{gap:5px}
+  .week-controls .today-button{padding:6px 8px}
+  .previous-week-preview{padding:9px}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{scroll-behavior:auto!important;transition:none!important}
+}
+.week-carousel{display:flex;gap:14px;overflow-x:auto;overflow-y:hidden;padding:6px 6% 14px;overscroll-behavior-x:contain;scrollbar-width:thin;scrollbar-color:#b9c3cf #e9edf2}
+.week-panel{flex:0 0 88%;min-width:min(620px,88%);border:1px solid var(--bd);border-radius:14px;background:#fff;padding:12px;box-shadow:0 5px 18px rgba(32,43,60,.035)}
+.week-panel[aria-current="date"]{border-color:#e7ad92;box-shadow:0 8px 22px rgba(32,43,60,.08)}
+.week-panel-heading{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:0 0 10px;padding:2px 3px}
+.week-panel-heading strong,.week-panel-heading small{display:block}
+.week-panel-heading strong{color:#27364a;font-size:15px}
+.week-panel-heading small{margin-top:2px;color:var(--mu);font-size:11px}
+.week-panel-area{border-radius:999px;background:#fff1e8;color:#ad5831;padding:5px 10px;font-size:10px;font-weight:750;letter-spacing:.06em}
+.week-carousel::-webkit-scrollbar{height:10px}
+.week-carousel::-webkit-scrollbar-track{border-radius:8px;background:#e9edf2}
+.week-carousel::-webkit-scrollbar-thumb{border:2px solid #e9edf2;border-radius:8px;background:#b9c3cf}
+.schedule-sheet .sheet-entry.rest{border:2px solid #d65b38;border-radius:7px;background:#ffe17a;color:#702b1b;font-weight:800;box-shadow:inset 0 0 0 1px #fff3c4}
+.schedule-sheet .sheet-entry.incapacity{border:1px solid #e99b92;border-radius:7px;background:#fff0ed;color:#9e332c;font-weight:750}
+.schedule-sheet .sheet-entry.vacation{border:1px solid #c9b9e8;border-radius:7px;background:#f2edfc;color:#604a92;font-weight:750}
+.schedule-sheet .sheet-entry.comodin{border:1px solid #b8cee9;border-radius:7px;background:#e9f1fb;color:#37618f;font-weight:750}
+.schedule-sheet .sheet-entry .sheet-change-note{margin-top:4px;padding-top:3px;border-top:1px solid currentColor;font-size:10px;font-weight:600;opacity:.85}
+.inline-editor{gap:7px;padding:8px;border:1px solid #f0dfd5;border-radius:10px;background:#fffaf6;font:12px/1.3 Inter,"Segoe UI",system-ui,sans-serif}
+.inline-state-tools{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
+.inline-state-tool,.inline-time-toggle{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-width:0;padding:6px 3px;border:1px solid #e5e9ef;border-radius:8px;background:#fff;color:#5d6878;font-size:9px;line-height:1.1}
+.inline-state-tool svg,.inline-time-toggle svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.inline-state-tool[aria-pressed="true"],.inline-time-toggle[aria-pressed="true"]{border-color:#e5a487;background:#fff1e8;color:#a94e2c;font-weight:750}
+.inline-work-fields{display:grid;gap:5px}
+.inline-work-fields[hidden]{display:none}
+.inline-editor .inline-times{gap:5px}
+.inline-editor label{color:#667085}
+.inline-editor .inline-time-toggle{flex-direction:row;justify-content:flex-start;padding:6px 8px;font-size:11px}
+.inline-editor .inline-time-toggle svg{flex:0 0 17px}
+.inline-editor .inline-actions button{min-height:30px;font-size:11px}
+.schedule-sheet .sheet-status-icon{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+.schedule-sheet .sheet-status-icon svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.schedule-sheet .sheet-status-icon small{font-size:10px}
+@media(max-width:700px){.week-carousel{gap:8px;padding-inline:5%}.week-panel{flex-basis:90%;min-width:90%;padding:9px}.inline-state-tools{gap:3px}.inline-state-tool{font-size:8px;padding:5px 2px}}
+.inline-state-tools{grid-template-columns:repeat(var(--state-count,5),minmax(0,1fr));gap:3px}
+.inline-state-tool,.inline-time-toggle{width:26px;height:26px;min-height:26px;padding:3px;margin:0 auto;border-radius:6px}
+.inline-state-tool svg,.inline-time-toggle svg{width:14px;height:14px;flex:0 0 14px}
+.inline-state-tool span,.inline-time-toggle span{display:none}
+.inline-editor .inline-time-toggle{width:26px;height:26px;justify-content:center;padding:3px}
+.shift-order-controls{display:flex;align-items:center;justify-content:center;gap:3px}
+.shift-order-controls button{width:27px;height:27px;margin:0;border-radius:7px}
+.shift-drag-handle{touch-action:none;cursor:grab;color:#7a8796;font-size:18px;line-height:1}
+.shift-drag-handle:active{cursor:grabbing}
+[data-shift-row].dragging{opacity:.45}
+[data-shift-row].drag-over{box-shadow:inset 0 2px 0 var(--ac)}
+.shift-delete{color:#a63e36}
+.shift-row-actions{display:flex;justify-content:flex-end;align-items:center;gap:8px;flex-wrap:wrap}
+.shift-row-actions .mu{margin-right:auto}
+.parameters-table thead th{position:sticky;top:0;z-index:5;box-shadow:0 1px 0 var(--bd)}
+.schedule-sheet thead tr:nth-child(1) th{position:sticky;top:0;z-index:5}
+.schedule-sheet thead tr:nth-child(2) th{position:sticky;top:38px;z-index:5}
+.schedule-sheet thead tr:nth-child(3) th{position:sticky;top:70px;z-index:5}
+.schedule-sheet thead tr:nth-child(4) th{position:sticky;top:102px;z-index:5}
+.schedule-sheet thead th{box-shadow:0 1px 0 #d9dee6}
+.schedule-sheet .sheet-person{position:relative}
+.sheet-change-note{display:flex;align-items:center;justify-content:center;gap:3px;margin:3px 1px 0;padding-top:3px;border-top:1px solid #e8ebef;color:#a94e2c;font-size:10px;font-weight:600;overflow-wrap:anywhere}
+.sheet-change-note span{min-width:0}
+.sheet-note-action{display:inline-grid;flex:0 0 20px;width:20px;height:20px;place-items:center;padding:2px;border:0;border-radius:5px;background:transparent;color:#8a512f}
+.sheet-note-action:hover{background:#fff1e8}
+.sheet-note-action svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.sheet-note-editor{display:flex;gap:3px;margin-top:3px}
+.sheet-note-editor input{width:100%;min-width:0;padding:3px 4px;font-size:10px}
+.sheet-note-editor button{width:24px;min-width:24px;padding:2px;font-size:11px}
+.schedule-note{display:block;padding:10px;border:1px solid var(--bd);border-radius:8px;font:12px/1.4 Inter,"Segoe UI",system-ui,sans-serif}
+.schedule-note strong,.schedule-note span{padding:0}
+.schedule-note strong{border:0}
+.schedule-note-list{display:grid;gap:6px;margin-top:6px}
+.schedule-note-item{display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+.schedule-note-item span{overflow-wrap:anywhere}
+.sheet-note-editor{flex:1;min-width:180px}
+.inline-state-tools{display:flex;justify-content:flex-start;gap:5px}
+.inline-state-tool,.inline-editor .inline-time-toggle{width:24px;height:24px;min-height:24px;margin:0;padding:3px}
+.inline-state-tool svg,.inline-time-toggle svg{width:13px;height:13px;flex-basis:13px}
+.employee-area{display:inline-flex;align-items:center;min-height:36px;padding:7px 10px;border:1px solid var(--bd);border-radius:7px;background:#f8f9fb;color:#344054;font-weight:650}
+.payroll-header{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.payroll-header .section-title{margin:4px 0 12px}
+.payroll-config-button{display:grid;place-items:center;width:36px;height:36px;padding:0}
+.payroll-config-button svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+body.login-layout-active{min-height:100vh;background:#f7f4f1}
+body.login-layout-active>header{display:none}
+body.login-layout-active>main#app{display:grid;min-height:100vh;min-height:100dvh;max-width:none;place-items:center;padding:32px 20px}
+.login-layout{display:grid;grid-template-columns:minmax(320px,.84fr) minmax(0,1.16fr);width:min(980px,100%);min-height:590px;overflow:hidden;border:1px solid #f1e4dc;border-radius:24px;background:#fff;box-shadow:0 24px 70px rgba(88,57,38,.12)}
+.login-panel{display:flex;min-width:0;flex-direction:column;padding:38px 42px}
+.login-brand{display:flex;align-items:center;gap:11px;color:#2d3748}
+.login-brand-mark{display:grid;width:42px;height:42px;place-items:center;border-radius:13px;background:#fff0e7;color:#bd5b30;font-size:12px;font-weight:850;letter-spacing:.04em}
+.login-brand strong,.login-brand small{display:block}
+.login-brand strong{font-family:Georgia,"Times New Roman",serif;font-size:20px}
+.login-brand small{margin-top:1px;color:#8a96a5;font-size:11px}
+.login-content{width:100%;max-width:360px;margin:auto}
+.login-eyebrow{color:#c56b42;font-size:10px;font-weight:800;letter-spacing:.15em}
+.login-content h2{margin:9px 0 6px;color:#293548;font-size:30px;letter-spacing:-.05em;line-height:1.15}
+.login-content>p{margin:0 0 24px;color:#7a8796;font-size:13px}
+.login-form{display:grid;gap:8px}
+.login-form>label{margin-top:3px;color:#4f5d6e;font-size:12px;font-weight:650}
+.login-field{position:relative}
+.login-field svg{position:absolute;top:50%;left:13px;width:17px;height:17px;transform:translateY(-50%);fill:none;stroke:#9aa3af;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
+.login-field input{width:100%;height:46px;padding:10px 12px 10px 40px;border-color:#e7e9ed;border-radius:10px;background:#fcfcfd;font-size:13px}
+.login-field input:focus{border-color:#e9a47f;background:#fff}
+.login-submit{display:flex;align-items:center;justify-content:center;gap:9px;min-height:46px;margin-top:8px;border-radius:10px}
+.login-submit svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.login-error{min-height:0;margin:0;color:#a63e36;font-size:12px}
+.login-error:empty{display:none}
+.login-footer{margin:28px 0 0;color:#9aa3af;font-size:11px}
+.login-visual{position:relative;display:grid;min-width:0;overflow:hidden;place-items:center;padding:32px;background:linear-gradient(145deg,#ffe6d7 0%,#ffc19c 52%,#f7a878 100%);isolation:isolate}
+.login-visual::before,.login-visual::after{position:absolute;z-index:-1;border:1px solid rgba(255,255,255,.48);border-radius:50%;content:""}
+.login-visual::before{top:-125px;right:-85px;width:360px;height:360px}
+.login-visual::after{bottom:-160px;left:-125px;width:420px;height:420px}
+.login-orb{position:absolute;z-index:-1;border-radius:50%;background:rgba(255,255,255,.24)}
+.login-orb-one{top:12%;left:12%;width:17px;height:17px}
+.login-orb-two{right:12%;bottom:18%;width:28px;height:28px}
+.login-art-card{width:min(370px,100%);padding:22px;border:1px solid rgba(255,255,255,.72);border-radius:20px;background:rgba(255,255,255,.82);box-shadow:0 20px 50px rgba(122,70,42,.16);backdrop-filter:blur(8px);transform:rotate(-2deg)}
+.login-art-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px}
+.login-art-kicker{color:#a9603e;font-size:10px;font-weight:800;letter-spacing:.12em}
+.login-art-dot{width:32px;height:32px;border-radius:50%;background:radial-gradient(circle at 50% 40%,#fff 0 2px,transparent 3px),linear-gradient(145deg,#f49a6c,#d86942)}
+.login-art-title{margin-bottom:14px;color:#344054;font-size:18px;font-weight:750;letter-spacing:-.03em}
+.login-art-title small{display:block;margin-top:3px;color:#8a96a5;font-size:11px;font-weight:500;letter-spacing:0}
+.login-art-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:7px}
+.login-art-grid span{display:grid;min-height:43px;place-items:center;border:1px solid #f0ece9;border-radius:8px;background:#fff;color:#8390a0;font-size:9px}
+.login-art-grid span.active{border-color:#f3b28e;background:#fff0e7;color:#b75c34;font-weight:750}
+.login-art-caption{display:flex;align-items:center;gap:9px;margin-top:18px;color:#7d8999;font-size:11px}
+.login-art-check{display:grid;width:24px;height:24px;place-items:center;border-radius:50%;background:#e8f5ed;color:#2c704c;font-size:13px;font-weight:800}
+.inline-editor{position:fixed;z-index:20;width:min(250px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow:auto;box-shadow:0 14px 36px rgba(32,43,60,.2)}
+.inline-state-tools{grid-template-columns:repeat(var(--state-count,4),minmax(0,1fr))}
+.inline-state-tool,.inline-time-toggle{width:22px;height:22px;min-height:22px;padding:2px}
+.inline-state-tool svg,.inline-time-toggle svg{width:13px;height:13px;flex-basis:13px}
+.inline-editor .inline-time-toggle{width:22px;height:22px}
+.shift-order-controls{gap:4px}
+.shift-order-controls .shift-drag-handle{width:24px;height:24px;border-style:dashed;font-size:15px}
+.shift-order-controls .shift-delete{width:24px;height:24px;font-size:17px}
+@media(max-width:720px){
+  body.login-layout-active>main#app{padding:16px}
+  .login-layout{grid-template-columns:minmax(0,1fr);width:min(480px,100%);min-height:0}
+  .login-visual{grid-row:1;min-height:220px;padding:24px}
+  .login-art-card{width:min(330px,90%);padding:16px}
+  .login-art-grid span{min-height:32px}
+  .login-panel{padding:27px 26px}
+  .login-content{margin:34px auto}
+  .login-content h2{font-size:26px}
+}
+@media(max-width:380px){.login-panel{padding:22px 18px}.login-art-card{padding:13px}.login-art-grid{gap:4px}}
+@media(max-height:700px) and (min-width:721px){
+  body.login-layout-active>main#app{padding-block:14px}
+  .login-layout{min-height:calc(100dvh - 28px)}
+  .login-panel{padding-block:22px}
+  .login-content h2{font-size:26px}
+  .login-content>p{margin-bottom:14px}
+  .login-footer{margin-top:14px}
+  .login-visual{padding:18px}
+  .login-art-card{padding:16px}
+  .login-art-top{margin-bottom:12px}
+  .login-art-title{margin-bottom:10px}
+  .login-art-grid span{min-height:34px}
+  .login-art-caption{margin-top:12px}
+}
+:root{--sidebar-width:64px;--sidebar-expanded-width:200px}
+.sidebar{width:var(--sidebar-width);padding:16px 10px 12px;overflow-x:hidden;transition:width .18s ease;z-index:10}
+.sidebar:hover,.sidebar:focus-within,.sidebar.expanded{width:min(var(--sidebar-expanded-width),calc(100vw - 24px));box-shadow:4px 0 20px rgba(32,43,60,.12)}
+.sidebar-toggle{display:grid;place-items:center;flex:0 0 42px;width:42px;height:42px;padding:0;border-color:transparent;background:transparent;color:#526174}
+.sidebar-toggle svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
+.sidebar:not(:hover):not(:focus-within):not(.expanded) .brand,
+.sidebar:not(:hover):not(:focus-within):not(.expanded) .side-nav-label,
+.sidebar:not(:hover):not(:focus-within):not(.expanded) .submenu,
+.sidebar:not(:hover):not(:focus-within):not(.expanded) .side-nav button>span:not(.nav-icon),
+.sidebar:not(:hover):not(:focus-within):not(.expanded) .config>span:not(.config-icon),
+.sidebar:not(:hover):not(:focus-within):not(.expanded) .sidebar-user,
+.sidebar:not(:hover):not(:focus-within):not(.expanded) .sidebar-role{display:none}
+.sidebar:not(:hover):not(:focus-within):not(.expanded) .side-nav button,
+.sidebar:not(:hover):not(:focus-within):not(.expanded) .sidebar-config-area>.config{justify-content:center;padding:9px 0}
+.sidebar:not(:hover):not(:focus-within):not(.expanded) .sidebar-account{display:flex;justify-content:center;padding-inline:0}
+@media(max-width:1450px){
+  .sc .parameters-table{min-width:0}
+  .parameters-table,.parameters-table tbody{display:block;width:100%;min-width:0}
+  .parameters-table thead{display:none}
+  .parameters-table tbody tr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:12px;border-bottom:1px solid var(--bd)}
+  .parameters-table .parameter-shift-label{grid-column:1 / 3;min-width:0;padding:0;border:0}
+  .parameter-shift-label input{min-width:0}
+  .parameters-table .shift-order-controls{grid-column:3;grid-row:1;justify-content:flex-end;padding:0;border:0}
+  .parameters-table tbody td:not(.shift-order-controls){display:block;min-width:0;padding:8px;border:1px solid var(--bd);border-radius:8px;text-align:left}
+  .parameters-table tbody td:not(.shift-order-controls)::before{display:block;margin-bottom:6px;color:#526174;font-size:12px;font-weight:650;content:attr(data-day-label)}
+  .parameter-fields{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .parameter-fields label:last-child{grid-column:1 / -1}
+}
+@media(max-width:900px){
+  .parameters-table tbody tr{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .parameters-table .parameter-shift-label{grid-column:1}
+  .parameters-table .shift-order-controls{grid-column:2}
+}
+@media(max-width:650px){
+  .parameters-table tbody tr{grid-template-columns:minmax(0,1fr) auto}
+  .parameters-table tbody td:not(.shift-order-controls){grid-column:1 / -1}
+}
+@media(max-width:470px){
+  .parameter-fields{grid-template-columns:minmax(0,1fr)}
+  .parameter-fields label:last-child{grid-column:auto}
+}
+.parameters-table th,.parameters-table td{padding:5px 8px}
+.parameter-fields{gap:4px}
+.parameter-fields label{gap:2px}
+.parameter-fields input{padding:3px 4px}
+.parameter-shift-label input{padding:5px 7px}
+@media(max-width:1450px){
+  .parameters-table tbody tr{gap:6px;padding:7px}
+  .parameters-table tbody td:not(.shift-order-controls){padding:5px 6px}
+  .parameters-table tbody td:not(.shift-order-controls)::before{margin-bottom:3px}
+}
+@media(min-width:1100px) and (max-width:1450px){
+  .parameter-fields{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .parameter-fields label:last-child{grid-column:auto}
+}
+.content.fixed-header-view{padding-top:0}
+.fixed-page-header{position:sticky;top:0;z-index:4;padding:18px 0 8px;background:var(--bg)}
+.fixed-page-header .parameter-toolbar{margin-bottom:0}
+.content.programming-view{padding:10px 20px 14px}
+.schedule-fixed-header{position:sticky;top:0;z-index:8;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:8px;padding:2px 0 6px;background:var(--bg)}
+.schedule-fixed-header .schedule-toolbar{display:contents}
+.schedule-fixed-header [data-point-back]{grid-column:1;grid-row:1}
+.schedule-fixed-header .schedule-actions{grid-column:3;grid-row:1}
+.schedule-fixed-header .week-navigation{margin:0;padding:7px 12px}
+.schedule-fixed-header .week-navigation{grid-column:2;grid-row:1}
+.schedule-fixed-header .week-kicker{display:none}
+.programming-view .week-carousel{gap:12px;padding:4px 0 10px}
+.programming-view .week-panel{flex-basis:100%;min-width:100%;padding:8px}
+.programming-view .week-panel-heading{margin:0 0 4px;padding:0}
+.programming-view .week-panel-heading>div{display:flex;align-items:baseline;gap:8px}
+.programming-view .week-panel-heading small{margin:0}
+.programming-view .week-panel-area{padding:3px 8px}
+.programming-view .schedule-sheet th,.programming-view .schedule-sheet td{padding:2px 3px}
+.programming-view .schedule-sheet .sheet-meta{height:23px}
+.programming-view .schedule-sheet .sheet-day{height:34px}
+.programming-view .schedule-sheet .sheet-entry{padding:2px 1px}
+.programming-view .schedule-sheet .sheet-comodin-select{padding:3px 4px}
+.programming-view .schedule-sheet .sheet-status-icon{gap:0}
+.programming-view .schedule-sheet .sheet-status-icon svg{width:12px;height:12px}
+.programming-view .schedule-note{padding:6px}
+.programming-view .schedule-note-list{margin-top:3px}
+@media(max-width:700px){
+  .schedule-fixed-header{display:block}
+  .schedule-fixed-header .schedule-toolbar{display:flex;margin-bottom:4px}
+}
+.schedule-overview{padding-top:18px;padding-bottom:18px}
+.schedule-overview .section-title{margin:0 0 4px}
+.schedule-overview>p.mu{margin:0 0 14px}
+.schedule-overview section+section{margin-top:16px}
+.schedule-overview section h3{margin:0 0 9px;font-size:15px}
+.schedule-overview .point-grid{grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:10px}
+.schedule-overview .point-card{min-height:68px;padding:11px 13px 11px 15px;border-color:#e4e9f0;border-radius:12px;background:linear-gradient(145deg,#fff,#fafbfe);box-shadow:0 4px 12px rgba(32,43,60,.07);transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease,background .2s ease}
+.schedule-overview .point-card::before{width:3px;background:linear-gradient(#f9bb96,#f27636)}
+.schedule-overview .point-card strong{font-size:13px;line-height:1.25}
+.schedule-overview .point-card small{margin-top:5px;color:#718197;font-size:11px;line-height:1.3}
+.schedule-overview .point-card:hover,.schedule-overview .point-card:focus-visible{z-index:1;transform:translateY(-4px);border-color:#f2b18e;background:#fff;box-shadow:0 10px 22px rgba(48,57,79,.16),0 3px 8px rgba(242,118,54,.1)}
+@media(max-width:560px){
+  .schedule-overview .point-grid{grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr))}
+}
+:root{--bg:#f6f7f8;--tx:#17283f;--mu:#6c7d90;--bd:#dfe4e9;--ac:#079947;--acb:#e9f8ef;--wk:#eaf8ef;--wkt:#08783a}
+body.login-layout-active{background:#f6f7f8}
+button:hover{border-color:#a8d7b8;background:#f2fbf5}
+button.p{box-shadow:0 2px 6px rgba(7,153,71,.16)}
+button.p:hover{background:#087d3c;border-color:#087d3c;box-shadow:0 4px 10px rgba(7,153,71,.22)}
+button:focus-visible,input:focus-visible,select:focus-visible,.nov-form textarea:focus-visible{outline:3px solid rgba(7,153,71,.25)}
+.sidebar{box-shadow:none}
+.side-nav button:hover,.side-nav button.on,.sidebar-config-area>.config:hover,.sidebar-config-area>.config.on{background:#e9f8ef;color:#08783a;box-shadow:inset 3px 0 0 var(--ac)}
+.side-nav button.on .nav-icon{color:#079947}
+.side-nav .novelty-submenu button.on,.sidebar-config-area .submenu button:hover,.sidebar-config-area .submenu button.on{background:#e9f8ef;color:#08783a}
+.sidebar-account::before{border-color:#c5ecd2;background:radial-gradient(circle,#079947 0 3px,transparent 4px),#e9f8ef}
+.workspace-header{border-bottom-color:var(--bd)}
+.card,.summary-card,.novelty-history,.staff-point{border-radius:8px;box-shadow:0 1px 3px rgba(23,40,63,.03)}
+.area-switch{border-color:transparent;border-radius:0;background:transparent;padding:0;gap:18px}
+.area-switch button{border:0;border-bottom:2px solid transparent;border-radius:0;padding:9px 3px}
+.area-switch button.on{border-color:var(--ac);background:transparent;color:#08783a;box-shadow:none}
+.schedule-overview .point-card{border-radius:8px;background:#fff;box-shadow:0 2px 6px rgba(23,40,63,.04)}
+.schedule-overview .point-card::before{background:#92dcb0}
+.schedule-overview .point-card:hover,.schedule-overview .point-card:focus-visible{border-color:#8fd1a7;background:#fff;box-shadow:0 9px 20px rgba(23,40,63,.12)}
+.week-navigation{border-radius:8px;background:#fff;box-shadow:none}
+.week-arrow:hover,.icon-button:hover,.week-controls .today-button:hover{border-color:#a8d7b8;background:#f2fbf5;color:#08783a}
+.week-controls .today-button,.schedule-actions .icon-button.regenerate,.parameter-add{border-color:#cce9d5;background:#f2fbf5;color:#08783a}
+.week-panel,.schedule-sheet{border-radius:8px;box-shadow:none}
+.week-panel[aria-current="date"]{border-color:#a8d7b8;box-shadow:none}
+.week-panel-area,.schedule-sheet .sheet-area{background:#e9f8ef;color:#08783a}
+.schedule-sheet .sheet-area{border-color:#d6eedf}
+.schedule-sheet .comodin-heading,.schedule-sheet .sheet-comodin{background:#f5faf7;color:#416958}
+.schedule-sheet .sheet-comodin-select{border-color:#d7e8dd;color:#416958}
+.sheet-comodin-controls{display:flex;align-items:center;gap:3px}
+.sheet-comodin-controls .sheet-comodin-select{flex:1}
+.sheet-comodin-time-button{display:grid;place-items:center;flex:0 0 24px;width:24px;height:24px;padding:3px;border-color:#d7e8dd;color:#08783a}
+.sheet-comodin-time-button svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.8}
+.sheet-comodin-hours{display:block;margin-top:3px;color:#526174;font-size:10px;line-height:1.2}
+.schedule-sheet .sheet-entry:hover,.schedule-days tbody tr.today-row,tbody tr:hover{background:#f4faf6}
+.inline-editor{border-color:#cce9d5;background:#f8fcf9}
+.inline-state-tool[aria-pressed="true"],.inline-time-toggle[aria-pressed="true"]{border-color:#93d0a8;background:#e9f8ef;color:#08783a}
+.schedule-note{border-color:var(--bd)}
+.schedule-note strong{background:transparent;color:#08783a}
+.sheet-note-action{color:#08783a}
+.sheet-note-action:hover{background:#e9f8ef}
+.staff-summary{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:0 0 16px}
+.staff-summary .summary-card{padding:12px 14px}
+.staff-summary .summary-card small{font-size:12px}
+.staff-summary .summary-card strong{margin-top:4px;font-size:21px}
+.staff-summary .summary-card:first-child strong{color:#079947}
+.staff-point{margin:0 0 12px;overflow:hidden}
+.staff-point summary{justify-content:flex-start;padding:12px 16px;background:#fff;color:#17283f;font-size:14px}
+.staff-point-count{margin-left:auto}
+.staff-table-wrap{overflow-x:auto;border-top:1px solid var(--bd)}
+.staff-table{min-width:720px;border-collapse:collapse;table-layout:fixed}
+.staff-table th:nth-child(1){width:30%}
+.staff-table th:nth-child(2){width:12%}
+.staff-table th:nth-child(3){width:11%}
+.staff-table th:nth-child(4){width:17%}
+.staff-table th:nth-child(5){width:12%}
+.staff-table th:nth-child(6){width:18%}
+.staff-table th,.staff-table td{padding:10px 14px;text-align:left;vertical-align:middle}
+.staff-table th{background:#f7f8f9;color:#728297;font-size:10px;letter-spacing:.05em;text-transform:uppercase}
+.staff-table td{font-size:12px}
+.staff-table td{overflow-wrap:anywhere}
+.staff-table tbody tr:last-child td{border-bottom:0}
+.staff-table .staff-identity{min-width:180px}
+.staff-table .staff-identity strong{font-size:12px}
+.staff-table .staff-identity small{white-space:normal}
+.staff-avatar{background:#daf8e5;color:#07843e}
+.staff-status.active{background:#daf8e5;color:#08783a}
+.staff-status.inactive{background:#eef1f4;color:#596b7d}
+.staff-status::before{content:"•";margin-right:4px}
+.staff-table .staff-actions{justify-content:flex-end;white-space:nowrap}
+.personal-header .section-title{margin-bottom:4px}
+.personal-header p{margin:0 0 10px}
+.fixed-page-header .personal-tabs{margin:0 0 10px}
+.fixed-page-header .staff-search{margin:0 0 8px;padding:8px 10px;border-radius:8px}
+.fixed-page-header .staff-search input{border:0;background:transparent;min-width:0}
+body.login-layout-active .login-layout{border-color:var(--bd);box-shadow:0 20px 55px rgba(23,40,63,.1)}
+.login-brand-mark{background:#e1f7e9;color:#08783a}
+.login-eyebrow,.login-art-kicker{color:#08783a}
+.login-field input:focus{border-color:#8fd1a7}
+.login-visual{background:linear-gradient(145deg,#e9f8ee,#bceacb 55%,#86d8a2)}
+.login-art-card{box-shadow:0 20px 50px rgba(28,92,52,.14)}
+.login-art-dot{background:radial-gradient(circle at 50% 40%,#fff 0 2px,transparent 3px),linear-gradient(145deg,#62ce89,#079947)}
+.login-art-grid span.active{border-color:#a8dfb9;background:#e9f8ef;color:#08783a}
+@media(max-width:700px){.staff-summary{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(prefers-reduced-motion:reduce){.sidebar{transition:none}}
+</style>
+</head>
+<body>
+<header><h1>CSC - MiTurno</h1><span id="who" class="mu"></span><button id="out" class="s" style="display:none">Cerrar sesión</button></header>
+<main id="app"></main>
+<dialog id="dlg"></dialog>
+<script>
+const ANCHOR=new Date(2026,7,17),DN=['Lun','Mar','Mié','Jue','Vie','Sáb','Dom'];
+const HOL=['2026-12-08','2026-12-25','2027-01-01','2027-01-11'];
+const DEFAULT_SHIFT_DEFINITIONS=[{id:'a',label:'Apertura'},{id:'i',label:'Intermedio'},{id:'c',label:'Cierre'}];
+const TN={a:'Apertura',i:'Intermedio',c:'Cierre'};
+const PDVS=['La Granja','Simón Bolívar','La 70','La 43','La 93','Centro','Alameda I','Alameda II','Concord','San Felipe','Olaya'];
+// [inicio, fin, minutos de almuerzo descontados] por tipo de turno y tipo de día (según el Excel)
+const T={tv:{a:{wk:['07:00','16:10',90],sat:['07:00','15:10',90],sun:['08:00','12:40',0]},i:{wk:['08:00','16:40',90],sat:['08:00','15:30',60],sun:['08:00','12:40',0]},c:{wk:['09:50','18:00',60],sat:['10:50','18:00',60],sun:['08:00','12:40',0]}},
+dm:{a:{wk:['08:00','17:00',60],sat:['08:00','15:30',30],sun:['08:00','14:00',30]},i:{wk:['09:00','18:00',60],sat:['09:00','16:30',30],sun:['08:00','14:00',30]},c:{wk:['10:30','19:00',60],sat:['10:30','17:30',30],sun:['08:00','14:00',30]}}};
+const E=(n,r,p,c='')=>({id:r+'_'+n.toLowerCase().replace(/\W+/g,''),name:n,role:r,pdv:p,cedula:c,on:true});
+const COMODIN_PERSON={id:'domi_comodin_jose_l_visba',name:'Jose L. Visba'};
+let S={emps:[],ov:{},generated:{},users:[],shiftParameters:{},shiftDefinitions:{},columnAssignments:{},comodinAssignments:{}};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let appError='';
+async function api(url,options={}){const r=await fetch(url,{headers:{'Content-Type':'application/json',...(options.headers||{})},...options});let data={};try{data=await r.json()}catch(e){}if(!r.ok){const error=Error(data.error||'No se pudo completar la solicitud.');error.status=r.status;throw error}return data}
+async function save(){await api('/api/state',{method:'PUT',body:JSON.stringify({emps:S.emps,ov:S.ov})})}
+async function saveScheduleNote(id,date,note){
+  const employee=S.emps.find(item=>item.id===id);
+  if(!employee)throw new Error('No se encontró la persona de esta celda.');
+  const key=`${id}|${date}`,current=S.ov[key]?{...S.ov[key]}:(()=>{
+    const {ov,gen,dt,hol,h,...assignment}=get(employee,new Date(`${date}T00:00:00`));
+    return assignment;
+  })();
+  if(note.trim())current.note=note.trim();else delete current.note;
+  S.ov[key]=current;
+  await save();
+  noteEdit=null;
+  renderKeepingScheduleScroll();
+}
+async function refreshState(){const x=await api('/api/session');cur=x.user;S=x.state}
+async function run(action){try{appError='';await action()}catch(e){if(cur){try{await refreshState()}catch(x){cur=null;S={emps:[],ov:{},generated:{},users:[],comodinAssignments:{}}}}appError=e.message;render()}}
+const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const addD=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x};
+const monday=d=>{const x=new Date(d.getFullYear(),d.getMonth(),d.getDate());x.setDate(x.getDate()-((x.getDay()+6)%7));return x};
+const clock=t=>{const [hour,minute]=t.split(':').map(Number),period=hour<12?'a.m.':'p.m.',display=hour%12||12;return `${display}:${String(minute).padStart(2,'0')} ${period}`};
+let wk=monday(new Date()),tab='prog',cur=null,fails=0,lock=0,adminMenuOpen=false,noveltiesMenuOpen=false,sidebarExpanded=false,noveltyArea='tv',parameterRole='tv',parameterPdv=PDVS[0],novelties=[],noveltiesByRole={tv:[],dm:[]},noveltiesLoadedRoles={tv:false,dm:false},personalArea='tv',selectedSchedule=null,staffSearch='',inlineEdit=null,comodinEdit=null,noteEdit=null,shiftPointerDrag=null,weekScrollTimer=null,weekScrollAnchor=null,weekPointerDrag=false,loginUsername='';
+const mins=t=>{const p=t.split(':');return +p[0]*60+ +p[1]};
+function getShiftDefinitions(role,pdv){const saved=S.shiftDefinitions&&S.shiftDefinitions[`${role}|${pdv}`];return Array.isArray(saved)&&saved.length?saved:DEFAULT_SHIFT_DEFINITIONS}
+function shiftLabel(role,pdv,id){return getShiftDefinitions(role,pdv).find(shift=>shift.id===id)?.label||id}
+function slots(n,shiftTypes=DEFAULT_SHIFT_DEFINITIONS.map(shift=>shift.id)){const first=shiftTypes[0],last=shiftTypes[shiftTypes.length-1];if(n<=1)return[first];if(n===2)return[first,last];const middle=shiftTypes[Math.floor(shiftTypes.length/2)];if(n===3)return[first,middle,last];const interior=shiftTypes.slice(1,-1),result=[first,first];for(let i=2;i<n-2;i++)result.push(interior[(i-2)%interior.length]||middle);return result.concat([last,last]).slice(0,n)}
+// Rotación automática: cada semana el personal del PDV avanza un turno (apertura → intermedio → cierre).
+// Domingo trabaja solo quien está en apertura; ese mismo empleado descansa un día entre lunes y viernes.
+function base(e,d){
+  const g=S.emps.filter(x=>x.on&&x.role===e.role&&x.pdv===e.pdv),n=g.length,i=g.findIndex(x=>x.id===e.id);
+  if(i<0)return{k:'r'};
+  const w=Math.round((monday(d)-ANCHOR)/6048e5),si=(((i+w)%n)+n)%n,ty=slots(n,getShiftDefinitions(e.role,e.pdv).map(shift=>shift.id))[si],dw=(d.getDay()+6)%7;
+  if(dw===6)return si===0?{k:'w',t:ty}:{k:'r'};
+  if(si===0&&dw===((w%5)+5)%5)return{k:'r'};
+  return{k:'w',t:ty};
+}
+function get(e,d){
+  const key=e.id+'|'+iso(d),o=S.ov[key],g=S.generated[key];let s=o?{...o,ov:1}:g?{...g,gen:1}:{...base(e,d)};
+  const dw=(d.getDay()+6)%7,holiday=HOL.includes(iso(d));s.dt=dw===6||holiday?'sun':dw===5?'sat':'wk';s.hol=holiday||dw===6;
+  if(s.k==='w'){const key=`${e.role}|${e.pdv}|${s.t}|${s.dt}`,configured=S.shiftParameters&&S.shiftParameters[key],defaults=T[e.role][s.t]&&T[e.role][s.t][s.dt],df=configured?[configured.s,configured.e,configured.b]:defaults;if(!df)throw new Error(`Faltan parámetros para el turno ${shiftLabel(e.role,e.pdv,s.t)}.`);s.s=s.s||df[0];s.e=s.e||df[1];s.b=s.b!=null?s.b:df[2];s.h=Math.round(((mins(s.e)-mins(s.s)-s.b)/60)*100)/100}
+  return s;
+}
+function comodinPeople(){
+  const people=S.emps.filter(employee=>employee.on&&employee.role==='dm'&&employee.isComodin===true
+    &&employee.name.trim().toLocaleLowerCase('es')!==COMODIN_PERSON.name.toLocaleLowerCase('es'));
+  return[COMODIN_PERSON,...people]
+}
+function comodinPersonId(pdv,date,people=comodinPeople()){
+  const saved=(S.comodinAssignments||{})[`${iso(date)}|${pdv}`];
+  return people.some(person=>person.id===saved)?saved:''
+}
+function comodinPersonName(id,people=comodinPeople()){
+  const person=people.find(item=>item.id===id);
+  return person?person.name:''
+}
+function comodinHours(pdv,date){return (S.comodinHours||{})[`${iso(date)}|${pdv}`]}
+const lab=(s,e)=>s.k==='w'?(e?shiftLabel(e.role,e.pdv,s.t):TN[s.t]||s.t):s.k==='r'?'Descanso':s.k==='x'?'Incapacidad':s.k==='m'?'Comodín':'Vacaciones';
+const cls=s=>s.k==='w'?'w':s.k==='r'?'r':s.k==='m'?'comodin':'k';
+function cell(e,d,adm){const s=get(e,d);
+  return `<div class="c ${cls(s)} ${s.hol&&s.k==='w'?'h':''} ${adm?'a':''}" ${adm?`data-e="${e.id}" data-d="${iso(d)}"`:''}>${lab(s,e)}${s.k==='w'?`<small>${s.s}–${s.e}</small>`:''}${s.ov?'<span class="o">editado</span>':s.gen?'<span class="o">automático</span>':''}</div>`}
+async function saveEmployee(employee,editing){const result=await api(editing?'/api/employees/'+encodeURIComponent(employee.id):'/api/employees',{method:editing?'PATCH':'POST',body:JSON.stringify(editing?employee:{employee})});S=result.state}
+async function login(){loginUsername=$('lu').value.trim().toLowerCase();const result=await api('/api/login',{method:'POST',body:JSON.stringify({username:loginUsername,password:$('lp').value})});cur=result.user;S=result.state;loginUsername='';render();if(cur.must)pwDlg(true)}
+async function logout(){await api('/api/logout',{method:'POST'});cur=null;S={emps:[],ov:{},generated:{},users:[],comodinAssignments:{}};render()}
+function pwDlg(force){$('dlg').className='';$('dlg').innerHTML=`<h3 style="margin:0">${force?'Crea tu contraseña nueva':'Cambiar contraseña'}</h3>${force?'<p class="mu">Por seguridad, debes cambiar la contraseña temporal antes de usar la programación y la configuración. Al guardarla, la pantalla quedará habilitada.</p>':''}<label>Nueva contraseña (mín. 6)</label><input id="p1" type="password"><label>Repetir</label><input id="p2" type="password"><p class="mu" id="pm"></p><div class="row"><button class="p" id="ps">${force?'Guardar y continuar':'Guardar'}</button>${force?'':'<button id="pc">Cancelar</button>'}</div>`;
+  $('dlg').oncancel=e=>{if(force)e.preventDefault()};$('dlg').showModal();if(!force)$('pc').onclick=()=>$('dlg').close();
+  $('ps').onclick=()=>run(async()=>{const a=$('p1').value;if(a.length<6){$('pm').textContent='Mínimo 6 caracteres.';return}if(a.length>256){$('pm').textContent='Máximo 256 caracteres.';return}if(a!==$('p2').value){$('pm').textContent='No coinciden.';return}if(a==='admin'||a==='42turnos'){$('pm').textContent='Elige otra contraseña.';return}
+    const result=await api('/api/account/password',{method:'POST',body:JSON.stringify({password:a})});cur=result.user;await refreshState();$('dlg').oncancel=null;$('dlg').close();render()})}
+function loginView(){return `<section class="login-layout" aria-label="Iniciar sesión en CSC MiTurno"><div class="login-panel"><div class="login-brand"><span class="login-brand-mark">CSC</span><span><strong>MiTurno</strong><small>Organización de turnos</small></span></div><div class="login-content"><span class="login-eyebrow">TU EQUIPO, EN ORDEN</span><h2>Bienvenido de nuevo</h2><p>Inicia sesión para consultar y organizar la programación.</p><form class="login-form" data-login-form><label for="lu">Usuario</label><div class="login-field"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M5 21a7 7 0 0 1 14 0"/></svg><input id="lu" name="username" autocomplete="username" value="${esc(loginUsername)}" placeholder="Tu usuario" required></div><label for="lp">Contraseña</label><div class="login-field"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3"/></svg><input id="lp" name="password" type="password" autocomplete="current-password" placeholder="Tu contraseña" required></div><p class="login-error" role="alert">${esc(appError)}</p><button class="p login-submit" id="li" type="submit">Iniciar sesión<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></form></div><p class="login-footer">CSC · MiTurno</p></div><div class="login-visual" aria-hidden="true"><span class="login-orb login-orb-one"></span><span class="login-orb login-orb-two"></span><div class="login-art-card"><div class="login-art-top"><span class="login-art-kicker">CSC · MI TURNO</span><span class="login-art-dot"></span></div><div class="login-art-title">Una semana más clara<small>Planifica cada jornada con facilidad</small></div><div class="login-art-grid"><span>L</span><span>M</span><span>M</span><span>J</span><span>V</span><span>S</span><span>D</span><span class="active">✓</span><span class="active">✓</span><span>•</span><span class="active">✓</span><span>•</span><span class="active">✓</span><span>•</span></div><div class="login-art-caption"><span class="login-art-check">✓</span><span>Turnos listos para tu equipo</span></div></div></div></section>`}
+async function init(){try{const x=await api('/api/session');cur=x.user;S=x.state}catch(e){cur=null;S={emps:[],ov:{},generated:{},users:[],comodinAssignments:{}};if(e.message!=='Inicia sesión para continuar.')appError=e.message}
+  render();if(cur&&cur.must)pwDlg(true)}
+async function refreshSharedState(){if(!cur||document.hidden||$('dlg').open)return;try{const x=await api('/api/session'),changed=JSON.stringify(x.state)!==JSON.stringify(S)||JSON.stringify(x.user)!==JSON.stringify(cur),mustChange=!cur.must&&x.user.must;if(changed){cur=x.user;S=x.state;render();if(mustChange)pwDlg(true)}
+  if(cur.role==='admin'&&tab==='nov'){const previous=JSON.stringify(noveltiesByRole),results=await Promise.all(['tv','dm'].map(role=>api('/api/novelties?role='+role)));noveltiesByRole={tv:results[0].novelties,dm:results[1].novelties};noveltiesLoadedRoles={tv:true,dm:true};novelties=[...noveltiesByRole.tv,...noveltiesByRole.dm];if(previous!==JSON.stringify(noveltiesByRole))render()}}catch(e){if(e.status===401){cur=null;S={emps:[],ov:{},generated:{},users:[],comodinAssignments:{}};appError='La sesión expiró. Inicia sesión de nuevo.';render()}else{appError=e.message;render()}}}
+function isoWeek(date){
+  const value=new Date(Date.UTC(date.getFullYear(),date.getMonth(),date.getDate()));
+  value.setUTCDate(value.getUTCDate()+4-(value.getUTCDay()||7));
+  const yearStart=new Date(Date.UTC(value.getUTCFullYear(),0,1));
+  return Math.ceil(((value-yearStart)/864e5+1)/7)
+}
+function nav(){return `<div class="week-navigation" aria-label="Navegación semanal"><button class="week-arrow" data-w="-1" aria-label="Ver semana anterior" title="Semana anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button><div class="week-title"><span class="week-kicker">Programación semanal</span><strong>Semana ${isoWeek(wk)}</strong><span class="week-range">${iso(wk)} — ${iso(addD(wk,6))}</span></div><div class="week-controls"><button class="today-button" data-w="0">Hoy</button><button class="week-arrow" data-w="1" aria-label="Ver semana siguiente" title="Semana siguiente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button></div></div>`}
+function sidebar(){
+  const links=[['prog','Programación','<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4M17 3v4M3 10h18M8 14h3M8 17h6"/>']];
+  const icon=path=>`<span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24">${path}</svg></span>`;
+  const configActive=['per','nom','params'].includes(tab);
+  const novIcon='<path d="M7 3h7l5 5v13H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z"/><path d="M14 3v6h6M9 14h7M9 17h5"/>';
+  return `<aside class="sidebar ${sidebarExpanded?'expanded':''}"><button type="button" class="sidebar-toggle" data-sidebar-toggle aria-label="${sidebarExpanded?'Contraer menú':'Fijar menú abierto'}" aria-expanded="${sidebarExpanded}" title="${sidebarExpanded?'Contraer menú':'Fijar menú abierto'}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button><div class="brand">CSC<small>MiTurno</small></div><nav class="side-nav" aria-label="Navegación principal"><div class="side-nav-label">MENÚ PRINCIPAL</div>${links.map(([id,label,path])=>`<button data-t="${id}" class="${tab===id?'on':''}" aria-label="${label}" title="${label}">${icon(path)}<span>${label}</span><span class="nav-arrow" aria-hidden="true">›</span></button>`).join('')}<button data-nov-toggle aria-label="Novedades" title="Novedades" aria-expanded="${noveltiesMenuOpen}" class="${tab==='nov'?'on':''}">${icon(novIcon)}<span>Novedades</span><span class="nav-arrow">${noveltiesMenuOpen?'⌄':'›'}</span></button>${noveltiesMenuOpen?`<div class="submenu novelty-submenu"><button data-novelty-role="dm" class="${tab==='nov'&&noveltyArea==='dm'?'on':''}">Domiciliarios</button><button data-novelty-role="tv" class="${tab==='nov'&&noveltyArea==='tv'?'on':''}">Televentas</button></div>`:''}</nav><section class="sidebar-config-area"><button class="config ${configActive?'on':''}" data-config aria-label="Configuración" title="Configuración" aria-expanded="${adminMenuOpen}"><span class="config-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="m19.4 15 .1.1 1.4 1.1-1.4 2.4-1.7-.7a8 8 0 0 1-1.6.9l-.3 1.8h-2.8l-.3-1.8a8 8 0 0 1-1.6-.9l-1.7.7-1.4-2.4 1.4-1.1a7 7 0 0 1 0-1.9l-1.4-1.1 1.4-2.4 1.7.7a8 8 0 0 1 1.6-.9l.3-1.8h2.8l.3 1.8a8 8 0 0 1 1.6.9l1.7-.7 1.4 2.4-1.4 1.1a7 7 0 0 1-.1 1.6Z"/></svg></span><span>Configuración</span><span class="nav-arrow">${adminMenuOpen?'⌄':'›'}</span></button>${adminMenuOpen?`<div class="submenu"><button data-t="per" class="${tab==='per'?'on':''}">Personal</button><button data-t="nom" class="${tab==='nom'?'on':''}">Nómina</button><button data-t="params" class="${tab==='params'?'on':''}">Parámetros</button><button data-cpw>Cambiar contraseña</button><button class="logout" data-logout>Cerrar sesión</button></div>`:''}</section><div class="sidebar-account"><div class="sidebar-user">ADMIN</div><div class="sidebar-role">Administrador</div></div></aside>`
+}
+function renderSidebar(focusSelector){
+  const current=document.querySelector('.sidebar'),template=document.createElement('template');
+  template.innerHTML=sidebar();
+  current.innerHTML=template.content.firstElementChild.innerHTML;
+  if(focusSelector)current.querySelector(focusSelector)?.focus({preventScroll:true});
+}
+function noveltyForm(role, novelty){
+  const employees=S.emps.filter(e=>e.on&&e.role===role),today=iso(new Date()),id=novelty?novelty.id:'';
+  return `<form class="card nov-form" data-novelty-form data-role="${role}" data-id="${esc(id)}"><label>Empleado<select name="employee_id" required><option value="">Selecciona un empleado</option>${employees.map(e=>`<option value="${esc(e.id)}" ${novelty&&novelty.employee_id===e.id?'selected':''}>${esc(e.name)} · ${esc(e.pdv)}</option>`).join('')}</select></label><label>Fecha<input type="date" name="event_date" value="${esc(novelty?novelty.event_date:today)}" required></label><label>Tipo de novedad<select name="category" required>${['Incapacidad','Permiso','Ausencia','Llegada tarde','Vacaciones','Otro'].map(category=>`<option ${novelty&&novelty.category===category?'selected':''}>${category}</option>`).join('')}</select></label><label class="detail">Detalle<textarea name="description" maxlength="2000" placeholder="Describe la novedad (opcional)" >${esc(novelty?novelty.description:'')}</textarea></label><button class="p" type="submit">${novelty?'Guardar cambios':'Registrar novedad'}</button>${novelty?'<button type="button" data-close-dialog>Cancelar</button>':''}</form>`
+}
+async function openNoveltyEdit(id){
+  const novelty=novelties.find(item=>item.id===id);if(!novelty)return;
+  $('dlg').className='';$('dlg').innerHTML=`<h3 class="section-title">Editar novedad</h3>${noveltyForm(novelty.role,novelty)}`;
+  $('dlg').oncancel=null;$('dlg').showModal()
+}
+function setNoveltyRecords(role,records){
+  noveltiesByRole[role]=records;noveltiesLoadedRoles[role]=true;novelties=[...noveltiesByRole.tv,...noveltiesByRole.dm]
+}
+async function loadNovelties(role){
+  const result=await api('/api/novelties?role='+role);
+  setNoveltyRecords(role,result.novelties);render()
+}
+async function loadAllNovelties(){
+  const results=await Promise.all(['tv','dm'].map(role=>api('/api/novelties?role='+role)));
+  noveltiesByRole={tv:results[0].novelties,dm:results[1].novelties};noveltiesLoadedRoles={tv:true,dm:true};novelties=[...noveltiesByRole.tv,...noveltiesByRole.dm];render()
+}
+function noveltyHistory(role){
+  const records=noveltiesByRole[role];
+  if(!noveltiesLoadedRoles[role])return '<p class="mu">Cargando registro…</p>';
+  if(!records.length)return '<p class="mu">Todavía no hay novedades registradas.</p>';
+  return `<div class="sc"><table><thead><tr><th>Fecha</th><th>Empleado</th><th>PDV</th><th>Tipo</th><th>Detalle</th><th>Registrado por</th><th>Acciones</th></tr></thead><tbody>${records.map(item=>`<tr><td>${esc(item.event_date)}</td><td class="n">${esc(item.employee_name)}</td><td>${esc(item.employee_pdv)}</td><td>${esc(item.category)}</td><td class="n">${esc(item.description||'—')}</td><td>${esc(item.created_by)}</td><td class="nov-actions"><button class="s" data-nedit="${esc(item.id)}">Editar</button> <button class="s" data-ndelete="${esc(item.id)}">Eliminar</button></td></tr>`).join('')}</tbody></table></div>`
+}
+function noveltyPage(){
+  const role=noveltyArea,label=role==='tv'?'Televentas':'Domiciliarios';
+  return `<h2 class="section-title">Novedades · ${label}</h2><p class="mu">Registra y consulta las novedades de ${label.toLowerCase()}.</p>${noveltyForm(role)}<section class="card novelty-history"><h3>Historial de ${label}</h3>${noveltyHistory(role)}</section>`
+}
+function scheduleOverview(){
+  const sections=[['tv','Televentas'],['dm','Domiciliarios']];
+  return `<h2 class="section-title">Programación semanal</h2><p class="mu">Selecciona un punto para consultar y editar sus turnos. La programación de cada área se mantiene separada.</p>${sections.map(([role,label])=>{const legacyPoints=[...new Set(S.emps.filter(e=>e.on&&e.role===role&&!PDVS.includes(e.pdv)).map(e=>e.pdv))].sort((a,b)=>a.localeCompare(b,'es')),points=[...PDVS,...legacyPoints];return `<section><h3>${label}</h3><div class="point-grid">${points.map(pdv=>{const count=S.emps.filter(e=>e.on&&e.role===role&&e.pdv===pdv).length;return `<button class="point-card" data-point-role="${role}" data-point="${esc(pdv)}"><strong>PDV ${esc(pdv)}</strong><small>${count?`${count} personas · Ver programación →`:'Sin personal asignado · Ver punto →'}</small></button>`}).join('')}</div></section>`}).join('')}`
+}
+function pointScheduleData(weekStart=wk){
+  const {role,pdv}=selectedSchedule;
+  const week=monday(weekStart);
+  const available=S.emps.filter(e=>e.on&&e.role===role&&e.pdv===pdv);
+  const saved=S.columnAssignments[`${iso(week)}|${role}|${pdv}`]||available.map(employee=>employee.id);
+  const byId=new Map(available.map(employee=>[employee.id,employee]));
+  const stored=[...saved.filter(id=>byId.has(id)),...available.map(employee=>employee.id).filter(id=>!saved.includes(id))];
+  const employees=stored.map(id=>byId.get(id)).filter(Boolean);
+  const columns=employees.map(employee=>{
+    const shift=[...Array(7)].map((_,index)=>{
+      const date=addD(week,index);
+      return S.generated[`${employee.id}|${iso(date)}`]||base(employee,date);
+    }).find(item=>item.k==='w');
+    if(!shift)throw new Error(`No se encontró el turno semanal de ${employee.name}.`);
+    const configured=S.shiftParameters&&S.shiftParameters[`${role}|${pdv}|${shift.t}|wk`];
+    const defaults=configured?[configured.s,configured.e,configured.b]:T[role][shift.t]&&T[role][shift.t].wk;
+    if(!defaults)throw new Error(`Faltan parámetros para el turno ${shiftLabel(role,pdv,shift.t)}.`);
+    return{shift:shift.t,start:defaults[0],end:defaults[1],breaks:defaults[2]};
+  });
+  const days=[...Array(7)].map((_,index)=>{
+    const date=addD(week,index);
+    const assignments=employees.map(employee=>({employee,assignment:get(employee,date)}));
+    if(role!=='dm')return{date,assignments};
+    const ordered=Array(employees.length),remaining=[];
+    for(const item of assignments){
+      const position=employees.findIndex(employee=>employee.id===item.assignment.columnOwner);
+      if(position>=0&&!ordered[position])ordered[position]=item;else remaining.push(item);
+    }
+    let next=0;
+    for(let i=0;i<ordered.length;i++)if(!ordered[i])ordered[i]=remaining[next++];
+    return{date,assignments:ordered};
+  });
+  const notes=[];
+  for(const day of days)for(const {employee,assignment} of day.assignments){
+    if(assignment.note&&assignment.note.trim())notes.push(`${employee.name}: ${assignment.note.trim()}`);
+  }
+  return{role,pdv,week,employees,columns,days,notes:[...new Set(notes)]};
+}
+const MODE_ICON_PATHS={
+  rest:'<path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5Z"/><path d="m16 4 .5 1.5L18 6l-1.5.5L16 8l-.5-1.5L14 6l1.5-.5L16 4Z"/>',
+  medical:'<path d="M12 4v16M4 12h16"/><circle cx="12" cy="12" r="9"/>',
+  vacation:'<path d="M3 12a9 9 0 0 1 18 0H3Z"/><path d="M12 12v8M6 20l6-8 6 8M12 3V1"/>',
+  comodin:'<path d="m12 3 2.7 5.5 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1-4.4-4.3 6.1-.9L12 3Z"/>',
+  clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+};
+function modeIcon(name){return `<svg viewBox="0 0 24 24" aria-hidden="true">${MODE_ICON_PATHS[name]}</svg>`}
+function setInlineState(form,state){
+  form.querySelector('[name="state"]').value=state;
+  form.querySelector('[data-inline-work-fields]').hidden=state!=='w';
+  form.querySelectorAll('[data-inline-state]').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.inlineState===state)));
+}
+function inlineWorkDetails(employee,date,assignment){
+  let suggested=assignment;
+  if(assignment.k!=='w'&&!assignment.t){
+    for(let offset=1;offset<=7;offset++){const nearby=get(employee,addD(date,offset));if(nearby.k==='w'){suggested=nearby;break}}
+  }
+  const definitions=getShiftDefinitions(employee.role,employee.pdv),selectedShift=definitions.some(shift=>shift.id===suggested.t)?suggested.t:definitions[0].id;
+  const dayType=assignment.dt||'wk',configured=S.shiftParameters&&S.shiftParameters[`${employee.role}|${employee.pdv}|${selectedShift}|${dayType}`];
+  const defaults=configured?[configured.s,configured.e,configured.b]:T[employee.role][selectedShift]&&T[employee.role][selectedShift][dayType];
+  const start=assignment.s||defaults?.[0]||suggested.s||'08:00';
+  const end=assignment.e||defaults?.[1]||suggested.e||'17:00';
+  const breaks=assignment.b??defaults?.[2]??suggested.b??0;
+  return{selectedShift,start,end,breaks};
+}
+function inlineCellEditor(employee,date,assignment){
+  const state=assignment.k==='w'?'w':assignment.k,{selectedShift,start,end,breaks}=inlineWorkDetails(employee,date,assignment);
+  const coworkers=S.emps.filter(item=>item.on&&item.role===employee.role&&item.pdv===employee.pdv&&item.id!==employee.id);
+  const modes=[['r','Descanso','rest'],['x','Incapacidad','medical'],['v','Vacaciones','vacation']];
+  const modeButtons=modes.map(([id,label,icon])=>`<button type="button" class="inline-state-tool" data-inline-state="${id}" aria-pressed="${state===id}" title="${label}" aria-label="${label}">${modeIcon(icon)}</button>`).join('');
+  const displayTime=employee.role==='dm'?`<button type="button" class="inline-time-toggle" data-inline-show-time aria-pressed="${assignment.showTime===true}" title="Mostrar u ocultar el horario en esta celda" aria-label="Mostrar u ocultar el horario en esta celda">${modeIcon('clock')}</button><input type="hidden" name="showTime" value="${assignment.showTime===true}">`:'';
+  return `<form class="inline-editor" data-inline-form data-id="${esc(employee.id)}" data-date="${iso(date)}"><div class="inline-state-tools" role="group" aria-label="Acciones de la celda">${modeButtons}${displayTime}</div><input type="hidden" name="state" value="${state}"><input type="hidden" name="shift" value="${esc(selectedShift)}"><div class="inline-work-fields" data-inline-work-fields ${state==='w'?'':'hidden'}><div class="inline-times"><label>Entrada<input name="start" type="time" value="${esc(start)}" required></label><label>Salida<input name="end" type="time" value="${esc(end)}" required></label></div><input type="hidden" name="breaks" value="${breaks}"></div><label>Nota<input name="note" maxlength="300" value="${esc(assignment.note||'')}" placeholder="Escribe y pulsa Enter"></label>${coworkers.length?`<label>Cambiar con<select name="swap"><option value="">No intercambiar</option>${coworkers.map(item=>`<option value="${esc(item.id)}">${esc(item.name)}</option>`).join('')}</select></label>`:''}<div class="inline-actions"><button type="button" data-inline-reset="${esc(employee.id)}" data-date="${iso(date)}">Restaurar</button><button type="button" data-inline-cancel>Cerrar</button></div></form>`
+}
+function scheduleWeekPanel(weekStart,role,pdv,label,hasComodin,comodinOptions){
+  const {employees,columns,days}=pointScheduleData(weekStart),weekKey=iso(weekStart);
+  const heads=employees.map((employee,index)=>{
+    const title=shiftLabel(role,pdv,columns[index].shift);
+    const picker=role==='dm'?`<select class="sheet-column-select" aria-label="Persona de la columna ${index+1}" data-column-index="${index}" data-week-start="${weekKey}">${employees.map(option=>`<option value="${esc(option.id)}" ${option.id===employee.id?'selected':''}>${esc(option.name)}</option>`).join('')}</select>`:'';
+    return `<th class="sheet-person-heading">Turno ${Math.floor(index/2)+1}<br>${esc(title)}${picker}</th>`;
+  }).join('');
+  const comodinHead=hasComodin?'<th class="sheet-person-heading comodin-heading">Domi comodín</th>':'';
+  const jornada=columns.map(shift=>`<td class="sheet-meta">${clock(shift.start)} - ${clock(shift.end)}</td>`).join('');
+  const lunchAmounts=columns.map(shift=>`<td class="sheet-meta">${shift.breaks} min</td>`).join('');
+  const comodinMeta=hasComodin?'<td class="sheet-meta">Asignado por día</td>':'';
+  const statusModes={
+    r:{label:'Descanso',className:'rest',icon:'rest'},
+    x:{label:'Incapacidad',className:'incapacity',icon:'medical'},
+    v:{label:'Vacaciones',className:'vacation',icon:'vacation'},
+    m:{label:'Comodín',className:'comodin',icon:'comodin'},
+  };
+  const rows=days.map(({date,assignments},index)=>{
+    const dateText=new Intl.DateTimeFormat('es-CO',{weekday:'long',day:'numeric',month:'long',year:'numeric'}).format(date);
+    const employeeCells=assignments.map(({employee,assignment})=>{
+      const working=assignment.k==='w',showTime=employee.role==='dm'&&assignment.showTime===true;
+      const status=statusModes[assignment.k]||statusModes.r;
+      const editing=inlineEdit&&inlineEdit.id===employee.id&&inlineEdit.date===iso(date);
+      const hours=showTime?inlineWorkDetails(employee,date,assignment):null;
+      const timeText=hours?`<small ${working?'':'title="Horario de referencia; no indica horas trabajadas"'}>${working?'':'Ref. '}${clock(hours.start)} - ${clock(hours.end)}</small>`:'';
+      const content=working
+        ?`<span>${esc(employee.name)}</span>${timeText}`
+        :`<span class="sheet-status-icon">${modeIcon(status.icon)}<strong>${status.label}</strong>${assignment.k!=='m'?`<small>${esc(employee.name)}</small>`:''}${timeText}</span>`;
+      return `<td class="sheet-person">${editing?inlineCellEditor(employee,date,assignment):`<button class="sheet-entry ${working?'':status.className}" data-e="${esc(employee.id)}" data-d="${iso(date)}" aria-label="Editar ${working?'turno':status.label.toLowerCase()} de ${esc(employee.name)}">${content}</button>`}</td>`;
+    }).join('');
+    const comodinId=hasComodin?comodinPersonId(pdv,date,comodinOptions):'',dateKey=iso(date);
+    const hours=comodinId?comodinHours(pdv,date):null;
+    const hoursEditor=comodinId&&comodinEdit===dateKey?`<form class="inline-editor" data-comodin-hours-form data-date="${dateKey}" data-id="${esc(comodinId)}"><strong>Horario del comodín</strong><div class="inline-times"><label>Entrada<input name="start" type="time" value="${esc(hours?hours.start:'')}" required></label><label>Salida<input name="end" type="time" value="${esc(hours?hours.end:'')}" required></label></div><div class="inline-actions"><button class="p" type="submit">Guardar</button><button type="button" data-comodin-hours-clear>Quitar horario</button><button type="button" data-comodin-hours-cancel>Cerrar</button></div></form>`:'';
+    const comodinCell=hasComodin?`<td class="sheet-person sheet-comodin"><div class="sheet-comodin-controls"><select class="sheet-comodin-select" data-comodin-date="${dateKey}" aria-label="Domiciliario comodín para ${dateText}"><option value="" ${comodinId?'':'selected'}>Sin asignar</option>${comodinOptions.map(person=>`<option value="${esc(person.id)}" ${person.id===comodinId?'selected':''}>${esc(person.name)}</option>`).join('')}</select>${comodinId?`<button type="button" class="sheet-comodin-time-button" data-comodin-hours-edit="${dateKey}" aria-label="Configurar horario del comodín para ${dateText}" title="Configurar horario">${modeIcon('clock')}</button>`:''}</div>${hours?`<small class="sheet-comodin-hours">${clock(hours.start)} - ${clock(hours.end)}</small>`:''}${hoursEditor}</td>`:'';
+    return `<tr class="sheet-day ${index>4?'weekend':''}"><td class="sheet-date">${dateText}</td>${employeeCells}${comodinCell}</tr>`;
+  }).join('');
+  const totalScheduleColumns=employees.length+(hasComodin?1:0);
+  const current=weekKey===iso(wk);
+  const notes=cur&&cur.role==='admin'?days.flatMap(({date,assignments})=>assignments.filter(({assignment})=>assignment.note&&assignment.note.trim()).map(({employee,assignment})=>{
+    const dateKey=iso(date),editing=noteEdit&&noteEdit.id===employee.id&&noteEdit.date===dateKey;
+    const body=editing?`<form class="sheet-note-editor" data-schedule-note-form data-id="${esc(employee.id)}" data-date="${dateKey}"><input name="note" value="${esc(assignment.note)}" maxlength="300" aria-label="Editar nota de ${esc(employee.name)}"><button type="button" data-note-cancel title="Cancelar" aria-label="Cancelar edición">×</button></form>`:`<span>${esc(assignment.note)}</span><button type="button" class="sheet-note-action" data-note-edit="${esc(employee.id)}" data-date="${dateKey}" title="Editar nota" aria-label="Editar nota de ${esc(employee.name)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5 4 4M4 20l4-.8L19 8a2.1 2.1 0 0 0-3-3L5 16l-1 4Z"/></svg></button><button type="button" class="sheet-note-action" data-note-clear="${esc(employee.id)}" data-date="${dateKey}" title="Limpiar nota" aria-label="Limpiar nota de ${esc(employee.name)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 14h10l1-14M9 7V4h6v3"/></svg></button>`;
+    return `<div class="schedule-note-item"><strong>${dateKey} · ${esc(employee.name)}:</strong> ${body}</div>`;
+  })).join(''):'';
+  return `<section class="week-panel" data-week-panel="${weekKey}" aria-current="${current?'date':'false'}"><div class="week-panel-heading"><div><strong>Semana ${isoWeek(weekStart)}</strong><small>${weekKey} — ${iso(addD(weekStart,6))}</small></div><span class="week-panel-area">${label.toLocaleUpperCase('es')}</span></div><div class="schedule-sheet" ${current?'id="scheduleImageArea"':''}><table aria-label="Programación semanal de ${esc(pdv)}, semana ${isoWeek(weekStart)}"><thead><tr><th class="sheet-title">PDV ${esc(pdv)}</th>${heads}${comodinHead}</tr><tr><th class="sheet-label">Jornada</th>${jornada}${comodinMeta}</tr><tr><th class="sheet-label">Almuerzo</th>${lunchAmounts}${hasComodin?'<td class="sheet-meta">—</td>':''}</tr><tr><th class="sheet-area">Fecha</th><th class="sheet-area" colspan="${Math.max(1,totalScheduleColumns)}">${label}</th></tr></thead><tbody>${rows}</tbody></table></div>${cur&&cur.role==='admin'?`<section class="schedule-note" aria-label="Notas de la semana"><strong>Notas</strong><div class="schedule-note-list">${notes||'<span class="mu">Sin notas para esta semana.</span>'}</div></section>`:''}</section>`;
+}
+function pointSchedule(){
+  const {role,pdv,employees}=pointScheduleData(),label=role==='tv'?'Televentas':'Domiciliarios';
+  if(!employees.length&&role!=='dm')return `<div class="schedule-fixed-header"><div class="schedule-toolbar"><button data-point-back>← Puntos</button></div>${nav()}</div><div class="card">No hay personal activo de ${label.toLowerCase()} en este punto.</div>`;
+  const hasComodin=role==='dm',comodinOptions=hasComodin?comodinPeople():[];
+  const emptyStaff=employees.length?'':`<p class="mu">No hay personal activo de ${label.toLowerCase()} en este punto. Puedes asignar el comodín por día.</p>`;
+  const downloadButton=`<button class="icon-button" id="downloadSchedule" title="Descargar imagen de la programación" aria-label="Descargar imagen de la programación"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4"/><path d="M5 15v5h14v-5"/></svg></button>`;
+  const regenerateButton=`<button class="icon-button regenerate" id="reg" title="Regenerar toda la semana seleccionada" aria-label="Regenerar toda la semana seleccionada"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 7v5h-5"/><path d="M20 12a8 8 0 1 1-2.34-5.66L20 9"/></svg></button>`;
+  const weeks=[addD(wk,-7),wk,addD(wk,7)];
+  const panels=weeks.map(week=>scheduleWeekPanel(week,role,pdv,label,hasComodin,comodinOptions)).join('');
+  return `<div class="schedule-fixed-header"><div class="schedule-toolbar"><button data-point-back>← Puntos</button><div class="schedule-actions">${downloadButton}${regenerateButton}</div></div>${nav()}</div>${emptyStaff}<div class="week-carousel" data-week-carousel data-selected-week="${iso(wk)}" aria-label="Programaciones semanales">${panels}</div>`;
+}
+function downloadScheduleImage(){
+  const {role,pdv,employees,columns,days}=pointScheduleData(),hasComodin=role==='dm',comodinOptions=hasComodin?comodinPeople():[];
+  const panel=document.querySelector(`[data-week-panel="${iso(wk)}"]`),table=panel&&panel.querySelector('.schedule-sheet table');
+  const measured=table?[...table.tHead.rows[0].cells].map(cell=>cell.getBoundingClientRect().width):[];
+  const columnCount=employees.length+(hasComodin?1:0),dateWidth=Math.max(140,Math.round(measured[0]||160));
+  const widths=[dateWidth,...employees.map((_,index)=>Math.max(100,Math.round(measured[index+1]||135)))];
+  if(hasComodin)widths.push(Math.max(100,Math.round(measured[employees.length+1]||135)));
+  const pad=18,width=widths.reduce((sum,value)=>sum+value,0)+pad*2,headerHeight=66;
+  const headerRows=[38,30,30,30],rowHeight=40;
+  const tableHeight=headerRows.reduce((sum,value)=>sum+value,0)+days.length*rowHeight,height=pad*2+headerHeight+12+tableHeight;
+  const scale=2,canvas=document.createElement('canvas');canvas.width=width*scale;canvas.height=height*scale;
+  const context=canvas.getContext('2d');context.scale(scale,scale);context.fillStyle='#fff';context.fillRect(0,0,width,height);
+  function cell(x,y,w,h,fill){
+    context.fillStyle=fill;context.fillRect(x,y,w,h);context.strokeStyle='#cfd5df';context.lineWidth=1;context.strokeRect(x,y,w,h)
+  }
+  function text(value,x,y,maxWidth,font,color='#344054',align='center'){
+    context.font=font;context.fillStyle=color;context.textAlign=align;context.textBaseline='middle';
+    context.fillText(String(value||''),x,y,maxWidth)
+  }
+  function status(assignment){
+    if(assignment.k==='r')return{label:'Descanso',fill:'#ffe17a',color:'#702b1b'};
+    if(assignment.k==='x')return{label:'Incapacidad',fill:'#fff0ed',color:'#9e332c'};
+    if(assignment.k==='v')return{label:'Vacaciones',fill:'#f2edfc',color:'#604a92'};
+    if(assignment.k==='m')return{label:'Comodín',fill:'#e9f1f b',color:'#37618f'};
+    return{label:'',fill:'#fff',color:'#344054'};
+  }
+  const area=role==='tv'?'Televentas':'Domiciliarios',areaLabel=area.toLocaleUpperCase('es');
+  let y=pad;
+  context.fillStyle='#25344d';context.fillRect(pad,y,width-pad*2,headerHeight);
+  context.fillStyle='#f28a45';context.fillRect(pad,y,5,headerHeight);
+  text(`PDV ${pdv}`,pad+20,y+24,width-pad*2-40,'bold 20px Segoe UI, sans-serif','#fff','left');
+  text(`PROGRAMACIÓN SEMANAL · SEMANA ${isoWeek(wk)} · ${iso(wk)} — ${iso(addD(wk,6))}`,pad+20,y+48,width-pad*2-40,'12px Segoe UI, sans-serif','#d7dfeb','left');
+  y+=headerHeight+12;
+  const xPositions=[pad];for(const columnWidth of widths)xPositions.push(xPositions[xPositions.length-1]+columnWidth);
+  let rowY=y;
+  cell(pad,rowY,widths[0],headerRows[0],'#f8f9fb');
+  text(`PDV ${pdv}`,pad+widths[0]/2,rowY+headerRows[0]/2,widths[0]-12,'bold 12px Segoe UI, sans-serif');
+  employees.forEach((employee,index)=>{
+    const x=xPositions[index+1],columnWidth=widths[index+1],heading=shiftLabel(role,pdv,columns[index].shift);
+    cell(x,rowY,columnWidth,headerRows[0],'#f8f9fb');
+    text(`Turno ${Math.floor(index/2)+1}`,x+columnWidth/2,rowY+13,columnWidth-8,'bold 11px Segoe UI, sans-serif');
+    text(heading,x+columnWidth/2,rowY+27,columnWidth-8,'11px Segoe UI, sans-serif');
+  });
+  if(hasComodin){
+    const x=xPositions[employees.length+1],columnWidth=widths[employees.length+1];cell(x,rowY,columnWidth,headerRows[0],'#fff5ef');
+    text('Domi comodín',x+columnWidth/2,rowY+headerRows[0]/2,columnWidth-8,'bold 11px Segoe UI, sans-serif','#ad5831');
+  }
+  rowY+=headerRows[0];
+  const metaRows=[
+    {label:'Jornada',values:columns.map(item=>`${clock(item.start)} - ${clock(item.end)}`),extra:'Asignado por día'},
+    {label:'Almuerzo',values:columns.map(item=>`${item.breaks} min`),extra:'—'},
+  ];
+  for(let row=0;row<metaRows.length;row++){
+    const meta=metaRows[row],rowHeightPx=headerRows[row+1];cell(pad,rowY,widths[0],rowHeightPx,'#f9fafc');
+    text(meta.label,pad+widths[0]/2,rowY+rowHeightPx/2,widths[0]-8,'bold 10px Segoe UI, sans-serif','#718093');
+    meta.values.forEach((value,index)=>{const x=xPositions[index+1],columnWidth=widths[index+1];cell(x,rowY,columnWidth,rowHeightPx,'#fff');text(value,x+columnWidth/2,rowY+rowHeightPx/2,columnWidth-8,'10px Segoe UI, sans-serif')});
+    if(hasComodin){const x=xPositions[employees.length+1],columnWidth=widths[employees.length+1];cell(x,rowY,columnWidth,rowHeightPx,'#fffaf6');text(meta.extra,x+columnWidth/2,rowY+rowHeightPx/2,columnWidth-8,'10px Segoe UI, sans-serif','#8a512f')}
+    rowY+=rowHeightPx;
+  }
+  const areaRowHeight=headerRows[3];cell(pad,rowY,widths[0],areaRowHeight,'#fff5ef');text('Fecha',pad+widths[0]/2,rowY+areaRowHeight/2,widths[0]-8,'bold 11px Segoe UI, sans-serif','#c96231');
+  const areaWidth=width-widths[0]-pad*2;cell(pad+widths[0],rowY,areaWidth,areaRowHeight,'#fff5ef');text(areaLabel,pad+widths[0]+areaWidth/2,rowY+areaRowHeight/2,areaWidth-12,'bold 11px Segoe UI, sans-serif','#c96231');
+  rowY+=areaRowHeight;
+  days.forEach(({date,assignments},dayIndex)=>{
+    const dateText=new Intl.DateTimeFormat('es-CO',{weekday:'long',day:'numeric',month:'long',year:'numeric'}).format(date);
+    const rowFill=dayIndex>4?'#fafbfc':'#fff';cell(pad,rowY,widths[0],rowHeight,rowFill);
+    text(dateText,pad+widths[0]/2,rowY+rowHeight/2,widths[0]-12,'bold 10px Segoe UI, sans-serif');
+    assignments.forEach(({employee,assignment},index)=>{
+      const x=xPositions[index+1],columnWidth=widths[index+1],info=status(assignment),fill=assignment.k==='w'?rowFill:info.fill;
+      cell(x,rowY,columnWidth,rowHeight,fill);
+      const showTime=role==='dm'&&assignment.showTime===true,working=assignment.k==='w';
+      const hours=showTime?inlineWorkDetails(employee,date,assignment):null;
+      text(employee.name,x+columnWidth/2,rowY+(showTime?(working?15:9):rowHeight/2),columnWidth-10,'bold 10px Segoe UI, sans-serif',working?'#344054':info.color);
+      if(showTime&&!working)text(info.label,x+columnWidth/2,rowY+20,columnWidth-10,'9px Segoe UI, sans-serif',info.color);
+      if(hours)text(`${working?'':'Ref. '}${clock(hours.start)} - ${clock(hours.end)}`,x+columnWidth/2,rowY+(working?29:32),columnWidth-10,'9px Segoe UI, sans-serif','#667085');
+      else if(assignment.k!=='w')text(info.label,x+columnWidth/2,rowY+30,columnWidth-10,'9px Segoe UI, sans-serif',info.color);
+    });
+    if(hasComodin){
+      const x=xPositions[employees.length+1],columnWidth=widths[employees.length+1],personId=comodinPersonId(pdv,date,comodinOptions),personName=comodinPersonName(personId,comodinOptions),hours=personName?comodinHours(pdv,date):null;
+      cell(x,rowY,columnWidth,rowHeight,'#fffaf6');
+      if(personName)text(personName,x+columnWidth/2,rowY+(hours?14:rowHeight/2),columnWidth-10,'10px Segoe UI, sans-serif','#8a512f');
+      if(hours)text(`${clock(hours.start)} - ${clock(hours.end)}`,x+columnWidth/2,rowY+29,columnWidth-10,'9px Segoe UI, sans-serif','#667085');
+    }
+    rowY+=rowHeight;
+  });
+  canvas.toBlob(blob=>{
+    if(!blob){appError='No se pudo generar la imagen de programación.';render();return}
+    const url=URL.createObjectURL(blob),link=document.createElement('a'),safePoint=pdv.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/gi,'-').replace(/^-|-$/g,'');
+    link.href=url;link.download=`CSC-MiTurno-PDV-${safePoint}-${iso(wk)}-al-${iso(addD(wk,6))}.png`;document.body.appendChild(link);link.click();link.remove();URL.revokeObjectURL(url);
+  },'image/png');
+}
+function personalPage(){
+  const active=S.emps.filter(e=>e.on),televentas=active.filter(e=>e.role==='tv').length,domiciliarios=active.filter(e=>e.role==='dm').length;
+  const role=personalArea,label=role==='tv'?'Televentas':'Domiciliarios';
+  const areaEmployees=S.emps.filter(e=>e.role===role),areaActive=areaEmployees.filter(e=>e.on).length,areaPoints=new Set(areaEmployees.map(e=>e.pdv)).size;
+  const term=staffSearch.trim().toLocaleLowerCase('es');
+  const matching=S.emps.filter(e=>e.role===role&&(!term||[e.name,e.cedula,e.pdv,e.subpoint,label].some(value=>String(value||'').toLocaleLowerCase('es').includes(term))));
+  const points=[...new Set(matching.map(e=>e.pdv))].sort((a,b)=>{const aIndex=PDVS.indexOf(a),bIndex=PDVS.indexOf(b);if(aIndex<0&&bIndex<0)return a.localeCompare(b,'es');if(aIndex<0)return 1;if(bIndex<0)return-1;return aIndex-bIndex});
+  const groups=points.map(pdv=>{const employees=matching.filter(e=>e.pdv===pdv);return `<details class="staff-point" open><summary><span>PDV ${esc(pdv)}</span><span class="staff-point-count">${employees.length} ${employees.length===1?'persona':'personas'}</span></summary><div class="staff-table-wrap"><table class="staff-table" aria-label="Personal de ${esc(pdv)}"><thead><tr><th>Personal</th><th>Cédula</th><th>Punto</th><th>Detalle</th><th>Estado</th><th>Acciones</th></tr></thead><tbody>${employees.map(e=>{const initials=e.name.trim().split(/\s+/).slice(0,2).map(part=>part[0]||'').join('').toLocaleUpperCase('es');return `<tr><td><div class="staff-identity"><span class="staff-avatar" aria-hidden="true">${esc(initials)}</span><strong>${esc(e.name)}</strong></div></td><td>${esc(e.cedula||'—')}</td><td>${esc(e.pdv)}</td><td>${e.subpoint?`Subpunto: ${esc(e.subpoint)}`:e.isComodin?'Domi comodín':'—'}</td><td><span class="staff-status ${e.on?'active':'inactive'}">${e.on?'Activo':'Inactivo'}</span></td><td><div class="staff-actions"><button class="s" data-empedit="${esc(e.id)}">Editar</button><button class="s" data-emp-toggle="${esc(e.id)}">${e.on?'Retirar':'Reactivar'}</button></div></td></tr>`}).join('')}</tbody></table></div></details>`}).join('');
+  const summary=[['Personal activo',areaActive],['Personal inactivo',areaEmployees.length-areaActive],['Total de personal',areaEmployees.length],['Puntos',areaPoints]];
+  return `<div class="fixed-page-header"><div class="personal-header"><div><h2 class="section-title">Personal</h2><p class="mu">Gestiona los registros por área y punto de venta.</p></div><button class="p" data-empnew>+ Nuevo personal</button></div><div class="area-switch personal-tabs" role="tablist" aria-label="Área de personal"><button role="tab" aria-selected="${role==='tv'}" data-personal-role="tv" class="${role==='tv'?'on':''}">Televentas (${televentas})</button><button role="tab" aria-selected="${role==='dm'}" data-personal-role="dm" class="${role==='dm'?'on':''}">Domiciliarios (${domiciliarios})</button></div><div class="card row staff-search"><input id="staffSearch" type="search" value="${esc(staffSearch)}" placeholder="Buscar por nombre, cédula o punto en ${label.toLowerCase()}" aria-label="Buscar personal de ${label.toLowerCase()}" style="flex:1"><span class="mu">${matching.length} ${matching.length===1?'persona':'personas'}</span></div></div><div class="staff-summary" aria-label="Resumen de ${label.toLowerCase()}">${summary.map(([title,value])=>`<div class="summary-card"><small>${title}</small><strong>${value}</strong></div>`).join('')}</div><h3 class="section-title">${label} por punto</h3>${groups||`<p class="personal-empty">${term?'No se encontraron personas con esa búsqueda.':'No hay personal registrado en esta área.'}</p>`}`
+}
+function employeeDialog(id){
+  const employee=id?S.emps.find(e=>e.id===id):null;if(id&&!employee)return;
+  const role=employee?employee.role:personalArea,e=employee||{name:'',cedula:'',pdv:'',on:true,isComodin:false};
+  const legacyPoint=e.pdv&&!PDVS.includes(e.pdv)?`<option value="${esc(e.pdv)}" selected>${esc(e.pdv)} (actual)</option>`:'';
+  const roleLabel=role==='tv'?'Televentas':'Domiciliarios';
+  const comodinField=role==='dm'?`<label class="employee-active full"><input name="isComodin" type="checkbox" ${e.isComodin?'checked':''}> Marcar como Domiciliario comodín</label>`:'';
+  const subpointField=role==='tv'?`<label>Subpunto<select name="subpoint"><option value="">Sin subpunto</option><option value="CENTEX" ${e.subpoint==='CENTEX'?'selected':''}>CENTEX</option></select></label>`:'';
+  $('dlg').className='employee-dialog';$('dlg').innerHTML=`<h2>${employee?'Editar personal':'Agregar personal'}</h2><form class="employee-form" data-employee-form data-id="${employee?esc(employee.id):''}"><input type="hidden" name="role" value="${role}"><label>Nombre<input name="name" maxlength="120" value="${esc(e.name)}" required></label><label>Cédula<input name="cedula" maxlength="32" inputmode="numeric" value="${esc(e.cedula||'')}" ${employee?'':'required'}></label><label>Área<span class="employee-area">${roleLabel}</span></label><label>Punto<select name="pdv" required><option value="">Selecciona un punto</option>${PDVS.map(pdv=>`<option value="${esc(pdv)}" ${e.pdv===pdv?'selected':''}>${esc(pdv)}</option>`).join('')}${legacyPoint}</select></label>${subpointField}<label class="employee-active full"><input name="on" type="checkbox" ${e.on?'checked':''}> Personal activo</label>${comodinField}<div class="row"><button class="p" type="submit">Guardar</button><button type="button" data-close-dialog>Cancelar</button></div></form>`;
+  $('dlg').showModal()
+}
+function admin(){
+  let content=cur.dflt?'<div class="card" style="background:var(--hl);color:var(--hlt)">Sigues usando la contraseña por defecto del administrador. Cámbiala desde el menú de configuración.</div>':'';
+  if(tab==='prog')content+=selectedSchedule?pointSchedule():scheduleOverview();
+  if(tab==='nov')content+=noveltyPage();
+  if(tab==='per')content+=personalPage();
+  if(tab==='nom')content+=payrollPage();
+  if(tab==='params')content+=parametersPage();
+  const titles={prog:selectedSchedule?`Programación · ${selectedSchedule.pdv}`:'Programación',nov:`Novedades · ${noveltyArea==='tv'?'Televentas':'Domiciliarios'}`,per:'Personal',nom:'Nómina',params:'Parámetros'};
+  return `<div class="admin-layout">${sidebar()}<section class="workspace"><header class="workspace-header"><h2>${titles[tab]||'Programación'}</h2></header><div class="content ${tab==='prog'?(selectedSchedule?'programming-view':'schedule-overview'):tab==='per'||tab==='params'?'fixed-header-view':''}">${appError?`<div class="card" role="alert" style="color:var(--skt)">${esc(appError)}</div>`:''}${content}</div></section></div>`
+}
+function parametersPage(){
+  const points=[...new Set([...PDVS,...S.emps.map(employee=>employee.pdv)])];
+  if(!points.includes(parameterPdv))parameterPdv=points[0]||PDVS[0];
+  const areas=[['tv','Televentas'],['dm','Domiciliarios']],days=[['wk','Entre semana'],['sat','Sábado'],['sun','Domingo y festivo']];
+  const definitions=getShiftDefinitions(parameterRole,parameterPdv);
+  const rows=definitions.map(shift=>{
+    const values=Object.fromEntries(days.map(([day])=>{
+      const saved=S.shiftParameters[`${parameterRole}|${parameterPdv}|${shift.id}|${day}`];
+      const defaults=T[parameterRole][shift.id]&&T[parameterRole][shift.id][day]||T[parameterRole].i[day];
+      return[day,saved||{s:defaults[0],e:defaults[1],b:defaults[2]}];
+    }));
+    return parameterShiftRow(shift.id,shift.label,values,definitions.length>1);
+  }).join('');
+  return `<form data-shift-parameters><div class="fixed-page-header"><h2 class="section-title">Parámetros de horarios</h2><p class="mu">Configura los turnos, horarios y almuerzos por punto, área y tipo de día. Arrastra las filas para ordenar la rotación; puedes quitar los turnos que ya no uses.</p><div class="parameter-toolbar"><label>Punto de venta<select name="pdv" id="parameterPdv">${points.map(point=>`<option value="${esc(point)}" ${point===parameterPdv?'selected':''}>${esc(point)}</option>`).join('')}</select></label><label>Área<select name="role" id="parameterRole">${areas.map(([role,label])=>`<option value="${role}" ${role===parameterRole?'selected':''}>${label}</option>`).join('')}</select></label></div></div><div class="sc"><table class="parameters-table"><thead><tr><th>Nombre del turno</th>${days.map(([,label])=>`<th>${label}</th>`).join('')}<th>Orden</th></tr></thead><tbody>${rows}</tbody></table></div><div class="shift-row-actions"><button type="button" class="parameter-add" data-add-shift>+ Crear nuevo turno</button><p class="mu" data-shift-form-message role="status"></p><button class="p parameter-save" type="submit">Guardar parámetros</button></div></form>`
+}
+function parameterShiftRow(id,label,values,canDelete){
+  const days=[['wk','Entre semana'],['sat','Sábado'],['sun','Domingo y festivo']];
+  const cells=days.map(([day,dayLabel])=>{const value=values[day];return `<td data-day-label="${esc(dayLabel)}"><div class="parameter-fields"><label>Entrada<input name="${esc(id)}_${day}_start" type="time" value="${esc(value.s)}" required></label><label>Salida<input name="${esc(id)}_${day}_end" type="time" value="${esc(value.e)}" required></label><label>Almuerzo (min)<input name="${esc(id)}_${day}_breaks" type="number" min="0" max="300" step="5" value="${value.b}" required></label></div></td>`}).join('');
+  return `<tr data-shift-row data-shift-id="${esc(id)}"><th class="parameter-shift-label"><input data-shift-label name="label_${esc(id)}" value="${esc(label)}" maxlength="40" required aria-label="Nombre del turno"></th>${cells}<td class="shift-order-controls"><button type="button" class="shift-drag-handle" data-shift-drag-handle aria-label="Arrastrar turno ${esc(label)}" title="Arrastrar para ordenar">⠿</button><button type="button" class="shift-delete" data-shift-delete aria-label="Eliminar turno ${esc(label)}" title="Eliminar turno" ${canDelete?'':'disabled'}>×</button></td></tr>`
+}
+function syncShiftDeleteButtons(form){
+  const rows=[...form.querySelectorAll('[data-shift-row]')];
+  rows.forEach(row=>row.querySelector('[data-shift-delete]').disabled=rows.length===1);
+}
+function payrollPage(){
+  const today=new Date(),year=today.getFullYear(),month=today.getMonth()+1,half=today.getDate()<16?'first':'second';
+  const years=Array.from({length:13},(_,index)=>year-10+index);
+  const months=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+  return `<div class="payroll-header"><h2 class="section-title">Enviar nómina</h2><button class="icon-button payroll-config-button" type="button" data-payroll-config title="Configurar API de nómina" aria-label="Configurar API de nómina"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="m19.4 15 .1.1 1.4 1.1-1.4 2.4-1.7-.7a8 8 0 0 1-1.6.9l-.3 1.8h-2.8l-.3-1.8a8 8 0 0 1-1.6-.9l-1.7.7-1.4-2.4 1.4-1.1a7 7 0 0 1 0-1.9l-1.4-1.1 1.4-2.4 1.7.7a8 8 0 0 1 1.6-.9l.3-1.8h2.8l.3 1.8a8 8 0 0 1 1.6.9l1.7-.7 1.4 2.4-1.4 1.1a7 7 0 0 1-.1 1.6Z"/></svg></button></div><section class="card"><p class="mu">Selecciona el período que deseas enviar. El sistema incluirá turnos y novedades registradas.</p><div class="row"><label>Año <select id="pyYear">${years.map(value=>`<option value="${value}" ${value===year?'selected':''}>${value}</option>`).join('')}</select></label><label>Mes <select id="pyMonth">${months.map((value,index)=>`<option value="${index+1}" ${index+1===month?'selected':''}>${value[0].toUpperCase()+value.slice(1)}</option>`).join('')}</select></label><label>Quincena <select id="pyHalf"><option value="first" ${half==='first'?'selected':''}>Primera (1 al 15)</option><option value="second" ${half==='second'?'selected':''}>Segunda (16 al último día)</option></select></label><button class="p" id="send">Enviar</button></div><p class="mu" id="msg" role="status">La información se enviará al servicio de nómina configurado.</p></section>`
+}
+async function openPayrollConfig(){
+  const config=await api('/api/payroll/config');
+  $('dlg').className='employee-dialog';
+  $('dlg').innerHTML=`<h2>Configurar API de nómina</h2><p class="mu">Se enviará el informe actual por POST como JSON. La credencial usa Bearer; deja el campo vacío para conservarla.${config.tokenConfigured?' Ya hay una credencial guardada.':''}</p><form data-payroll-config-form><label class="full">URL del endpoint<input name="endpointUrl" type="url" maxlength="2048" value="${esc(config.endpointUrl)}" placeholder="https://api.ejemplo.com/nomina"></label><label class="full">Token Bearer<input name="token" type="password" maxlength="4096" autocomplete="new-password" placeholder="${config.tokenConfigured?'Dejar vacío para conservar el token actual':'Opcional'}"></label><label class="employee-active full"><input name="clearToken" type="checkbox"> Quitar el token guardado</label><p class="mu full" data-payroll-config-error role="alert"></p><div class="row"><button class="p" type="submit">Guardar configuración</button><button type="button" data-close-dialog>Cancelar</button></div></form>`;
+  $('dlg').showModal()
+}
+function mine(){const e=S.emps.find(x=>x.id===cur.empId);if(!e)return'<p>Sin datos.</p>';let tot=0;
+  const days=[...Array(7)].map((_,i)=>{  const d=addD(wk,i),s=get(e,d);if(s.k==='w')tot+=s.h;const td=iso(d)===iso(new Date());
+  return `<div class="day ${cls(s)} ${td?'today':''}"><b>${DN[i]} ${d.getDate()}</b>${lab(s,e)}${s.k==='w'?`<br>Entrada <b>${s.s}</b><br>Salida <b>${s.e}</b><br><span class="mu">${s.h} h${s.hol?' · festivo/dominical':''}</span>`:''}${s.note?`<br><small>${esc(s.note)}</small>`:''}</div>`}).join('');
+  return `<div class="card"><b>${esc(e.name)}</b> <span class="mu">· ${e.role==='tv'?'Televentas':'Domiciliario'} · PDV ${esc(e.pdv)}</span><button class="s" style="float:right" data-cpw>Cambiar contraseña</button></div>${nav()}<div class="g">${days}</div><p class="mu">Total de la semana: <b>${Math.round(tot*100)/100} h</b></p>`}
+function positionInlineEditor(){
+  const editor=document.querySelector('[data-inline-form],[data-comodin-hours-form]');
+  if(!editor)return;
+  const anchor=editor.closest('td');
+  if(!anchor)return;
+  const bounds=anchor.getBoundingClientRect(),margin=12,width=editor.getBoundingClientRect().width,height=editor.getBoundingClientRect().height;
+  let left=bounds.left;
+  if(left+width>window.innerWidth-margin)left=bounds.right-width;
+  left=Math.max(margin,Math.min(left,window.innerWidth-width-margin));
+  let top=bounds.top+4;
+  if(top+height>window.innerHeight-margin)top=bounds.bottom-height-4;
+  top=Math.max(margin,Math.min(top,window.innerHeight-height-margin));
+  editor.style.left=`${left}px`;
+  editor.style.top=`${top}px`;
+}
+window.addEventListener('resize',positionInlineEditor);
+document.addEventListener('scroll',positionInlineEditor,true);
+function render(){
+  const previousStrip=document.querySelector('[data-week-carousel]'),previousWeek=previousStrip&&previousStrip.dataset.selectedWeek,previousScroll=previousStrip?previousStrip.scrollLeft:0;
+  const previousSheetScrolls=new Map(previousStrip?[...previousStrip.querySelectorAll('[data-week-panel]')].map(panel=>[panel.dataset.weekPanel,panel.querySelector('.schedule-sheet').scrollLeft]):[]);
+  clearTimeout(weekScrollTimer);weekScrollTimer=null;
+  $('app').classList.toggle('admin-main',!!cur&&cur.role==='admin');document.body.classList.toggle('admin-layout',!!cur&&cur.role==='admin');document.body.classList.toggle('login-layout-active',!cur);$('out').style.display=cur&&cur.role!=='admin'?'':'none';$('who').textContent=cur&&cur.role!=='admin'?cur.u+' · '+(cur.role==='tv'?'Televentas':'Domiciliario'):'';
+  const currentSidebar=document.querySelector('#app .sidebar'),currentWorkspace=document.querySelector('#app .workspace');
+  if(cur&&cur.role==='admin'&&currentSidebar&&currentWorkspace){
+    const focused=currentSidebar.contains(document.activeElement)&&document.activeElement.matches(':focus-visible')?document.activeElement:null;
+    const focusAttribute=focused&&['data-t','data-nov-toggle','data-novelty-role','data-config','data-sidebar-toggle'].find(name=>focused.hasAttribute(name));
+    const focusSelector=focusAttribute?`[${focusAttribute}="${CSS.escape(focused.getAttribute(focusAttribute))}"]`:null;
+    const template=document.createElement('template');template.innerHTML=admin();
+    renderSidebar(focusSelector);
+    currentWorkspace.replaceWith(template.content.querySelector('.workspace'));
+  }else{
+    $('app').innerHTML=!cur?loginView():cur.role==='admin'?admin():`${appError?`<div class="card" role="alert" style="color:var(--skt)">${esc(appError)}</div>`:''}${mine()}`;
+  }
+  const strip=document.querySelector('[data-week-carousel]');
+  if(strip){
+    if(previousStrip&&previousWeek===iso(wk)){
+      strip.scrollLeft=previousScroll;
+      for(const panel of strip.querySelectorAll('[data-week-panel]')){
+        const sheetScroll=previousSheetScrolls.get(panel.dataset.weekPanel);
+        if(sheetScroll!=null)panel.querySelector('.schedule-sheet').scrollLeft=sheetScroll;
+      }
+    }else if(weekScrollAnchor&&weekScrollAnchor.week===iso(wk)){
+      const current=strip.querySelector(`[data-week-panel="${iso(wk)}"]`);
+      if(current){strip.scrollLeft+=current.getBoundingClientRect().left-strip.getBoundingClientRect().left-weekScrollAnchor.leftOffset;weekScrollAnchor=null}
+    }else{
+      const current=strip.querySelector(`[data-week-panel="${iso(wk)}"]`);
+      if(current)strip.scrollLeft+=current.getBoundingClientRect().left-strip.getBoundingClientRect().left-(strip.clientWidth-current.clientWidth)/2;
+    }
+  }
+  positionInlineEditor();
+}
+function renderKeepingScheduleScroll(){const current=document.querySelector('.content'),top=current?current.scrollTop:0;render();const next=document.querySelector('.content');if(next)next.scrollTop=top}
+async function saveComodinHours(form,start,end){
+  const date=form.dataset.date,pdv=selectedSchedule.pdv;
+  const result=await api('/api/schedule/comodin',{method:'PUT',body:JSON.stringify({date,pdv,employee_id:form.dataset.id,start,end})});
+  S=result.state;comodinEdit=null;renderKeepingScheduleScroll()
+}
+document.addEventListener('submit',ev=>{
+  const loginForm=ev.target.closest('[data-login-form]');
+  const noveltyFormElement=ev.target.closest('[data-novelty-form]');
+  const employeeForm=ev.target.closest('[data-employee-form]');
+  const payrollConfigForm=ev.target.closest('[data-payroll-config-form]');
+  const inlineForm=ev.target.closest('[data-inline-form]');
+  const shiftParametersForm=ev.target.closest('[data-shift-parameters]');
+  const scheduleNoteForm=ev.target.closest('[data-schedule-note-form]');
+  const comodinHoursForm=ev.target.closest('[data-comodin-hours-form]');
+  if(!loginForm&&!noveltyFormElement&&!employeeForm&&!payrollConfigForm&&!inlineForm&&!shiftParametersForm&&!scheduleNoteForm&&!comodinHoursForm)return;
+  ev.preventDefault();
+  if(loginForm)run(login);
+  if(comodinHoursForm){
+    const start=comodinHoursForm.elements.start,end=comodinHoursForm.elements.end;
+    if(end.value<=start.value){end.setCustomValidity('La salida debe ser posterior a la entrada.');end.reportValidity();end.setCustomValidity('');return}
+    run(()=>saveComodinHours(comodinHoursForm,start.value,end.value))
+  }
+  if(scheduleNoteForm)run(()=>saveScheduleNote(scheduleNoteForm.dataset.id,scheduleNoteForm.dataset.date,String(new FormData(scheduleNoteForm).get('note')||'')));
+  if(inlineForm)run(async()=>{
+    const fields=new FormData(inlineForm),id=inlineForm.dataset.id,date=inlineForm.dataset.date,key=`${id}|${date}`;
+    const employee=S.emps.find(item=>item.id===id),state=String(fields.get('state'));
+    const note=String(fields.get('note')||'').trim(),swap=String(fields.get('swap')||'');
+    if(!employee)throw new Error('No se encontró la persona de esta celda.');
+    const workDate=new Date(`${date}T00:00:00`);
+    const other=swap?S.emps.find(item=>item.id===swap):null;
+    if(swap&&(!other||!other.on||other.role!==employee.role||other.pdv!==employee.pdv))throw new Error('Selecciona una persona activa del mismo punto para intercambiar.');
+    const original=get(employee,workDate),otherOriginal=other?get(other,workDate):null;
+    const shift=String(fields.get('shift')||''),start=String(fields.get('start')),end=String(fields.get('end')),breaks=Number(fields.get('breaks'));
+    let updated;
+    if(state==='w'){
+      if(!getShiftDefinitions(employee.role,employee.pdv).some(item=>item.id===shift))throw new Error('Selecciona un turno válido.');
+      if(!/^\d{2}:\d{2}$/.test(start)||!/^\d{2}:\d{2}$/.test(end)||end<=start||!Number.isInteger(breaks)||breaks<0||breaks>300)throw new Error('Revisa las horas de entrada y salida del turno.');
+      updated={k:'w',t:shift,s:start,e:end,b:breaks,note};
+    }else updated={k:state,t:shift,s:start,e:end,b:breaks,note};
+    if(employee.role==='dm')updated.showTime=fields.get('showTime')==='true';
+    if(original.columnOwner)updated.columnOwner=original.columnOwner;
+    if(swap){
+      let positions;
+      if(employee.role==='dm'){
+        const {employees,days}=pointScheduleData(workDate),day=days.find(item=>iso(item.date)===date);
+        const employeePosition=day.assignments.findIndex(item=>item.employee.id===id),otherPosition=day.assignments.findIndex(item=>item.employee.id===other.id);
+        if(employeePosition<0||otherPosition<0)throw new Error('No se pudieron encontrar las posiciones del intercambio.');
+        positions={employee:employees[employeePosition].id,other:employees[otherPosition].id};
+      }
+      const copy=(value,otherName)=>({k:value.k,t:value.t,s:value.ov?value.s:undefined,e:value.ov?value.e:undefined,b:value.ov?value.b:undefined,note:`Cambio con ${otherName}`});
+      const swapNote=`Cambio con ${other.name}`;
+      S.ov[key]=copy(otherOriginal,other.name);
+      if(note&&note!==swapNote)S.ov[key].note=`${swapNote} · ${note}`;
+      S.ov[`${other.id}|${date}`]={...updated,note:`Cambio con ${employee.name}`};
+      if(employee.role==='dm'){
+        S.ov[key].columnOwner=positions.other;
+        S.ov[`${other.id}|${date}`].columnOwner=positions.employee;
+        S.ov[key].showTime=otherOriginal.showTime===true;
+        S.ov[`${other.id}|${date}`].showTime=fields.get('showTime')==='true';
+      }
+    }else S.ov[key]=updated;
+    await save();inlineEdit=null;renderKeepingScheduleScroll()
+  });
+  if(shiftParametersForm)run(async()=>{const fields=new FormData(shiftParametersForm),shifts=[...shiftParametersForm.querySelectorAll('[data-shift-row]')].map(row=>({id:row.dataset.shiftId,label:String(fields.get(`label_${row.dataset.shiftId}`)||'').trim()})),parameters=[];for(const shift of shifts)for(const dayType of ['wk','sat','sun'])parameters.push({shift:shift.id,dayType,start:String(fields.get(`${shift.id}_${dayType}_start`)),end:String(fields.get(`${shift.id}_${dayType}_end`)),breaks:Number(fields.get(`${shift.id}_${dayType}_breaks`))});const result=await api('/api/admin/shift-parameters',{method:'PUT',body:JSON.stringify({role:parameterRole,pdv:parameterPdv,shifts,parameters})});S=result.state;render()});
+  if(noveltyFormElement)run(async()=>{const fields=new FormData(noveltyFormElement),id=noveltyFormElement.dataset.id,role=noveltyFormElement.dataset.role,payload={role,employee_id:fields.get('employee_id'),event_date:fields.get('event_date'),category:fields.get('category'),description:fields.get('description')};const result=await api(id?'/api/novelties/'+encodeURIComponent(id):'/api/novelties',{method:id?'PATCH':'POST',body:JSON.stringify(payload)});setNoveltyRecords(role,result.novelties);if(noveltyFormElement.closest('dialog'))$('dlg').close();render()});
+  if(employeeForm)run(async()=>{const fields=new FormData(employeeForm),editing=!!employeeForm.dataset.id,name=String(fields.get('name')).trim(),role=String(fields.get('role')),pdv=String(fields.get('pdv')).trim();let id=employeeForm.dataset.id||E(name,role,pdv).id;if(!editing){const base=id;let suffix=2;while(S.emps.some(e=>e.id===id))id=`${base}_${suffix++}`}const employee={id,name,cedula:String(fields.get('cedula')).trim(),role,pdv,subpoint:role==='tv'?String(fields.get('subpoint')):'',on:fields.has('on'),isComodin:role==='dm'&&fields.has('isComodin')};await saveEmployee(employee,editing);$('dlg').close();await refreshState();if(tab==='nov')await loadAllNovelties();else render()});
+  if(payrollConfigForm){
+    ev.preventDefault();
+    const fields=new FormData(payrollConfigForm),error=payrollConfigForm.querySelector('[data-payroll-config-error]'),submit=payrollConfigForm.querySelector('[type="submit"]');
+    submit.disabled=true;
+    api('/api/admin/payroll/config',{method:'PUT',body:JSON.stringify({endpointUrl:fields.get('endpointUrl'),token:fields.get('token'),clearToken:fields.has('clearToken')})})
+      .then(()=>{$('dlg').close();$('dlg').className='';render()})
+      .catch(failure=>{error.textContent=failure.message})
+      .finally(()=>{if(submit.isConnected)submit.disabled=false});
+  }
+});
+document.addEventListener('click',ev=>{const t=ev.target.closest('[data-sidebar-toggle],[data-add-shift],[data-shift-delete],[data-w],[data-inline-state],[data-inline-show-time],[data-comodin-hours-edit],[data-comodin-hours-clear],[data-comodin-hours-cancel],[data-t],[data-nov-toggle],[data-novelty-role],[data-point-role],[data-point-back],[data-personal-role],[data-e],[data-note-edit],[data-note-clear],[data-note-cancel],[data-inline-reset],[data-inline-cancel],[data-empnew],[data-empedit],[data-emp-toggle],[data-nedit],[data-ndelete],[data-close-dialog],[data-config],[data-payroll-config],[data-cpw],[data-logout],#reg,#send,#downloadSchedule,#out');if(!t)return;
+  if(t.hasAttribute('data-sidebar-toggle')){sidebarExpanded=!sidebarExpanded;t.closest('.sidebar').classList.toggle('expanded',sidebarExpanded);const label=sidebarExpanded?'Contraer menú':'Fijar menú abierto';t.setAttribute('aria-expanded',String(sidebarExpanded));t.setAttribute('aria-label',label);t.title=label}
+  else if(t.hasAttribute('data-add-shift')){
+    const form=t.closest('[data-shift-parameters]'),rows=[...form.querySelectorAll('[data-shift-row]')];
+    if(rows.length>=12){appError='Puedes configurar hasta 12 turnos por área y punto.';render();return}
+    const previous=rows[rows.length-1],previousId=previous.dataset.shiftId,values=Object.fromEntries(['wk','sat','sun'].map(day=>[day,{s:previous.querySelector(`[name="${previousId}_${day}_start"]`).value,e:previous.querySelector(`[name="${previousId}_${day}_end"]`).value,b:previous.querySelector(`[name="${previousId}_${day}_breaks"]`).value}]));
+    const id=`custom_${Date.now().toString(36)}_${rows.length}`;
+    form.querySelector('tbody').insertAdjacentHTML('beforeend',parameterShiftRow(id,`Nuevo turno ${rows.length+1}`,values,true));
+    syncShiftDeleteButtons(form);form.querySelector(`[name="label_${id}"]`).focus()
+  }
+  else if(t.hasAttribute('data-shift-delete')){
+    const form=t.closest('[data-shift-parameters]'),rows=[...form.querySelectorAll('[data-shift-row]')],row=t.closest('[data-shift-row]');
+    if(rows.length<=1)return;
+    if(!confirm(`¿Quitar el turno "${row.querySelector('[data-shift-label]').value}"? Guarda los parámetros para aplicar el cambio.`))return;
+    row.remove();syncShiftDeleteButtons(form);form.querySelector('[data-shift-form-message]').textContent='Turno eliminado del formulario. Guarda los parámetros para confirmar.'
+  }
+  else if(t.dataset.inlineState){const form=t.closest('[data-inline-form]');setInlineState(form,t.getAttribute('aria-pressed')==='true'?'w':t.dataset.inlineState);form.requestSubmit()}
+  else if(t.hasAttribute('data-inline-show-time')){const form=t.closest('[data-inline-form]'),input=form.querySelector('[name="showTime"]'),visible=input.value!=='true';input.value=String(visible);t.setAttribute('aria-pressed',String(visible));form.requestSubmit()}
+  else if(t.dataset.w!=null){wk=t.dataset.w==='0'?monday(new Date()):addD(wk,7*+t.dataset.w);inlineEdit=null;comodinEdit=null;render()}
+  else if(t.dataset.pointRole){selectedSchedule={role:t.dataset.pointRole,pdv:t.dataset.point};inlineEdit=null;comodinEdit=null;render()}
+  else if(t.hasAttribute('data-point-back')){selectedSchedule=null;inlineEdit=null;comodinEdit=null;render()}
+  else if(t.dataset.comodinHoursEdit){comodinEdit=t.dataset.comodinHoursEdit;inlineEdit=null;noteEdit=null;renderKeepingScheduleScroll();document.querySelector('[data-comodin-hours-form] [name="start"]').focus()}
+  else if(t.hasAttribute('data-comodin-hours-cancel')){comodinEdit=null;renderKeepingScheduleScroll()}
+  else if(t.hasAttribute('data-comodin-hours-clear'))run(()=>saveComodinHours(t.closest('[data-comodin-hours-form]'),'',''))
+  else if(t.dataset.personalRole){personalArea=t.dataset.personalRole;render()}
+  else if(t.dataset.novToggle!=null){noveltiesMenuOpen=!noveltiesMenuOpen;if(noveltiesMenuOpen){tab='nov';if(!noveltiesLoadedRoles[noveltyArea])run(()=>loadNovelties(noveltyArea))}render()}
+  else if(t.dataset.noveltyRole){noveltyArea=t.dataset.noveltyRole;tab='nov';appError='';render();run(()=>loadNovelties(noveltyArea))}
+  else if(t.dataset.t){tab=t.dataset.t;if(['per','nom','params'].includes(tab))adminMenuOpen=true;if(tab==='prog')selectedSchedule=null;appError='';render()}
+  else if(t.hasAttribute('data-config')){adminMenuOpen=!adminMenuOpen;renderSidebar(ev.detail===0?'[data-config]':null)}
+  else if(t.hasAttribute('data-payroll-config'))run(openPayrollConfig)
+  else if(t.hasAttribute('data-close-dialog')){$('dlg').close();$('dlg').className=''}
+  else if(t.hasAttribute('data-empnew'))employeeDialog()
+  else if(t.dataset.empedit)employeeDialog(t.dataset.empedit)
+  else if(t.dataset.empToggle){const employee=S.emps.find(item=>item.id===t.dataset.empToggle);if(employee)run(async()=>{await saveEmployee({...employee,on:!employee.on},true);await refreshState();render()})}
+  else if(t.hasAttribute('data-inline-cancel')){inlineEdit=null;renderKeepingScheduleScroll()}
+  else if(t.dataset.inlineReset)run(async()=>{const key=`${t.dataset.inlineReset}|${t.dataset.date}`,columnOwner=S.ov[key]?.columnOwner;if(columnOwner){const employee=S.emps.find(item=>item.id===t.dataset.inlineReset),owner=S.emps.find(item=>item.id===columnOwner&&item.on&&item.role===employee.role&&item.pdv===employee.pdv)||employee,date=new Date(`${t.dataset.date}T00:00:00`);S.ov[key]={...(S.generated[`${owner.id}|${t.dataset.date}`]||base(owner,date)),columnOwner}}else delete S.ov[key];await save();inlineEdit=null;renderKeepingScheduleScroll()})
+  else if(t.id==='downloadSchedule')downloadScheduleImage()
+  else if(t.dataset.nedit)openNoveltyEdit(t.dataset.nedit)
+  else if(t.dataset.ndelete)run(async()=>{const novelty=novelties.find(item=>item.id===t.dataset.ndelete);if(!novelty||!confirm(`¿Eliminar la novedad de ${novelty.employee_name} del ${novelty.event_date}?`))return;await api('/api/novelties/'+encodeURIComponent(novelty.id),{method:'DELETE'});await loadNovelties(novelty.role)})
+  else if(t.dataset.noteEdit){noteEdit={id:t.dataset.noteEdit,date:t.dataset.date};inlineEdit=null;renderKeepingScheduleScroll()}
+  else if(t.dataset.noteClear)run(()=>saveScheduleNote(t.dataset.noteClear,t.dataset.date,''))
+  else if(t.hasAttribute('data-note-cancel')){noteEdit=null;renderKeepingScheduleScroll()}
+  else if(t.dataset.e){wk=monday(new Date(`${t.dataset.d}T00:00:00`));noteEdit=null;comodinEdit=null;inlineEdit={id:t.dataset.e,date:t.dataset.d};renderKeepingScheduleScroll()}
+  else if(t.id==='out'||t.hasAttribute('data-logout'))run(logout)
+  else if(t.hasAttribute('data-cpw'))pwDlg(false)
+  else if(!cur)return
+  else if(t.id==='reg')run(async()=>{const result=await api('/api/schedule/regenerate',{method:'POST',body:JSON.stringify({week_start:iso(wk)})});S=result.state;inlineEdit=null;render()})
+  else if(t.id==='send'){t.disabled=true;$('msg').textContent='Enviando nómina…';run(async()=>{const result=await api('/api/payroll/send',{method:'POST',body:JSON.stringify({year:Number($('pyYear').value),month:Number($('pyMonth').value),half:$('pyHalf').value})});$('msg').textContent=result.message}).finally(()=>{if($('send'))$('send').disabled=false})}});
+document.addEventListener('change',ev=>{
+  if(ev.target.id==='staffSearch'){staffSearch=ev.target.value;render()}
+  else if(ev.target.id==='parameterPdv'){parameterPdv=ev.target.value;render()}
+  else if(ev.target.id==='parameterRole'){parameterRole=ev.target.value;render()}
+  else if(ev.target.matches('[data-employee-form] [name="role"]')){const field=ev.target.form.querySelector('[name="isComodin"]');field.disabled=ev.target.value!=='dm';if(field.disabled)field.checked=false}
+  else if(ev.target.matches('[data-inline-form] [name="start"],[data-inline-form] [name="end"]'))ev.target.form.requestSubmit()
+  else if(ev.target.matches('[data-inline-form] [name="swap"]')&&ev.target.value)ev.target.form.requestSubmit()
+  else if(ev.target.matches('[data-comodin-date]'))run(async()=>{wk=monday(new Date(`${ev.target.dataset.comodinDate}T00:00:00`));const result=await api('/api/schedule/comodin',{method:'PUT',body:JSON.stringify({date:ev.target.dataset.comodinDate,pdv:selectedSchedule.pdv,employee_id:ev.target.value})});S=result.state;comodinEdit=null;renderKeepingScheduleScroll()})
+  else if(ev.target.matches('[data-column-index]'))run(async()=>{wk=monday(new Date(`${ev.target.dataset.weekStart}T00:00:00`));const result=await api('/api/schedule/columns',{method:'PUT',body:JSON.stringify({week_start:ev.target.dataset.weekStart,role:selectedSchedule.role,pdv:selectedSchedule.pdv,column_index:Number(ev.target.dataset.columnIndex),employee_id:ev.target.value})});S=result.state;inlineEdit=null;render()})
+});
+document.addEventListener('keydown',ev=>{
+  if(ev.key!=='Enter'||!ev.target.matches('[data-inline-form] [name="note"],[data-schedule-note-form] [name="note"]'))return;
+  ev.preventDefault();ev.target.form.requestSubmit();
+});
+document.addEventListener('pointerdown',ev=>{
+  const target=ev.target instanceof Element?ev.target:null;
+  if(target&&target.closest('[data-week-carousel]'))weekPointerDrag=true;
+  const handle=target&&target.closest('[data-shift-drag-handle]');
+  if(!handle)return;
+  const row=handle.closest('[data-shift-row]');
+  if(!row)return;
+  ev.preventDefault();shiftPointerDrag={row,pointerId:ev.pointerId};row.classList.add('dragging');
+});
+document.addEventListener('pointermove',ev=>{
+  if(!shiftPointerDrag||ev.pointerId!==shiftPointerDrag.pointerId)return;
+  const target=document.elementFromPoint(ev.clientX,ev.clientY),row=target instanceof Element?target.closest('[data-shift-row]'):null,dragged=shiftPointerDrag.row;
+  if(!row||row===dragged||row.parentElement!==dragged.parentElement)return;
+  row.classList.add('drag-over');
+  const after=ev.clientY>row.getBoundingClientRect().top+row.offsetHeight/2?row.nextElementSibling:row;
+  row.parentElement.insertBefore(dragged,after);
+  row.classList.remove('drag-over');
+});
+function finishShiftDrag(){
+  if(!shiftPointerDrag)return;
+  const row=shiftPointerDrag.row;shiftPointerDrag=null;row.classList.remove('dragging');
+  row.closest('[data-shift-parameters]')?.querySelectorAll('[data-shift-row].drag-over').forEach(item=>item.classList.remove('drag-over'));
+  syncShiftDeleteButtons(row.closest('[data-shift-parameters]'));
+}
+function finishPointerDrag(){
+  finishShiftDrag();
+  if(weekPointerDrag){
+    weekPointerDrag=false;
+    const strip=document.querySelector('[data-week-carousel]');
+    if(strip)scheduleWeekScrollUpdate(strip);
+  }
+}
+document.addEventListener('pointerup',finishPointerDrag);
+document.addEventListener('pointercancel',finishPointerDrag);
+function scheduleWeekScrollUpdate(strip){
+  clearTimeout(weekScrollTimer);
+  weekScrollTimer=setTimeout(()=>{
+    if(weekPointerDrag||!strip.isConnected)return;
+    const center=strip.getBoundingClientRect().left+strip.clientWidth/2;
+    const panel=[...strip.querySelectorAll('[data-week-panel]')].reduce((closest,item)=>{
+      const bounds=item.getBoundingClientRect(),distance=Math.abs(bounds.left+bounds.width/2-center);
+      return !closest||distance<closest.distance?{item,distance}:closest;
+    },null);
+    if(panel&&panel.distance<=panel.item.getBoundingClientRect().width*.08&&panel.item.dataset.weekPanel!==iso(wk)){
+      weekScrollAnchor={week:panel.item.dataset.weekPanel,leftOffset:panel.item.getBoundingClientRect().left-strip.getBoundingClientRect().left};
+      wk=monday(new Date(`${panel.item.dataset.weekPanel}T00:00:00`));inlineEdit=null;render()
+    }
+  },180);
+}
+document.addEventListener('scroll',ev=>{
+  const strip=ev.target instanceof Element&&ev.target.matches('[data-week-carousel]')?ev.target:null;
+  if(strip)scheduleWeekScrollUpdate(strip);
+},true);
+init();
+setInterval(refreshSharedState,15000);
+</script>
+</body>
+</html>
